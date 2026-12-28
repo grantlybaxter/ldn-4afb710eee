@@ -295,6 +295,8 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:ce
 .legend i{width:18px!important;height:18px!important;display:inline-grid!important;place-items:center;font-size:10px;font-style:normal;vertical-align:-4px!important}
 .tools .lab{font-size:12.5px;color:var(--mute)}
 @media(max-width:800px){#routebox:not(.fs){position:static!important;box-shadow:none}#routebox:not(.fs) .mapbox{height:40vh}}
+.cloud{background:none;border:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;line-height:1.3}.cloud button.chip{text-decoration:none;padding:6px 11px;font-size:12.5px;color:var(--ink);border:1.5px solid var(--cc);background:var(--card1);border-radius:16px}.cloud button.chip[aria-pressed=true]{background:var(--cc);color:#fff}
+.wk button{font-size:10.5px;padding:7px 0}.wkh{font-size:12px}
 /* Look, pass 3: neutral cards, one colour per day, one colour per type of place. */
 :root{--sheetbg:#f2f6fa;--navbg:#0f3460}:root[data-skin=loud]{--sheetbg:#0c0c0c;--navbg:#1a0b2e}
 .sheet{background:var(--sheetbg)}.days{background:var(--sheetbg);gap:7px;padding:8px 2px;border-bottom:0;box-shadow:0 6px 8px -8px rgba(0,0,0,.35)}
@@ -599,7 +601,7 @@ function drawGuide(){drawTops();
   var pool=D.guide.filter(function(g){return S.cat==='all'||g.c===S.cat});
   var tc={};pool.forEach(function(g){g.g.forEach(function(t){tc[t]=(tc[t]||0)+1})});
   var tags=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a]}).slice(0,26).sort(),mx=Math.max.apply(0,tags.map(function(t){return tc[t]}).concat(1));
-  var cl=$('cloud');cl.textContent='';tags.forEach(function(t){var b=el('button',null,t);b.style.fontSize=(11+Math.round(9*tc[t]/mx))+'px';b.setAttribute('aria-pressed',S.tag===t);
+  var cl=$('cloud');cl.textContent='';tags.forEach(function(t){var b=el('button',null,t);b.className='chip';b.style.setProperty('--cc','#3d5a80');b.textContent=(S.tag===t?'✓ ':'')+t+' '+tc[t];b.setAttribute('aria-pressed',S.tag===t);
     b.onclick=function(){S.tag=S.tag===t?'':t;drawGuide()};cl.appendChild(b);cl.appendChild(document.createTextNode(' '))});
   var q=S.q.toLowerCase(),di=S.on===''?-1:+S.on;
   var rows=pool.filter(function(g){return(!S.tag||g.g.indexOf(S.tag)>-1)&&(!q||(g.n+' '+g.w+' '+g.s+' '+g.g.join(' ')).toLowerCase().indexOf(q)>-1)&&(di<0||(g.h[di]!=='c'&&g.h[di]!=='u'))});
