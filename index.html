@@ -57,11 +57,13 @@ nav button[aria-selected=true]{background:var(--paper);color:var(--deep);text-sh
   <div class="skin" role="group" aria-label="Skin">Skin <button class="gloss" data-skin="aqua" aria-pressed="true">Aqua</button><button class="gloss" data-skin="loud" aria-pressed="false">Loud</button></div>
 </header>
 <nav role="tablist" aria-label="Sections">
-  <button role="tab" class="gloss" data-view="plan" aria-selected="true">Day by day</button>
+  <button role="tab" class="gloss" data-view="today" aria-selected="true">Today</button>
+  <button role="tab" class="gloss" data-view="plan" aria-selected="false">Day by day</button>
   <button role="tab" class="gloss" data-view="trip" aria-selected="false">Trip map</button>
   <button role="tab" class="gloss" data-view="guide" aria-selected="false">Place guide</button>
   <button role="tab" class="gloss" data-view="book" aria-selected="false">To book</button>
   <button role="tab" class="gloss" data-view="passport" aria-selected="false">Passport</button>
+  <button role="tab" class="gloss" data-view="more" aria-selected="false">Settings</button>
 </nav>
 
 <div class="sheet">
@@ -149,7 +151,40 @@ nav button[aria-selected=true]{background:var(--paper);color:var(--deep);text-sh
 .meter{height:18px;border:1px solid var(--limeb);border-radius:9px;background:var(--tint);overflow:hidden}.meter i{display:block;height:100%;background-color:var(--lime);width:0}
 .sp b.big{font:22px var(--disp);font-weight:400;color:var(--deep)}.sp ul{margin:8px 0 0;padding:0;list-style:none;font-size:11.5px}.sp li{display:flex;justify-content:space-between;gap:8px;border-top:1px dotted var(--line);padding:2px 0}.sp .cap{font-size:10.5px;color:var(--mute);margin-top:6px}
 </style>
-<section id="v-plan">
+<style>
+.hero{border:2px solid var(--lime);border-radius:12px;background:linear-gradient(var(--card1),var(--card2));padding:14px;margin:10px 0 14px}
+.hero .lbl{font:700 11px/1.3 var(--body);letter-spacing:1px;text-transform:uppercase;color:var(--limeb)}
+.hero .when{font:15px var(--disp);color:var(--orange)}:root[data-skin=loud] .hero .when{color:#ffe600}
+.hero h2{font-size:28px;line-height:1.1;color:var(--deep);margin:2px 0 6px}
+.hero p{margin:4px 0;max-width:60ch}.hero .sub{color:var(--mute);font-size:12.5px}
+.hero .go{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.big{display:inline-block;border:1px solid var(--limeb);border-radius:14px;padding:11px 20px;background-color:var(--lime);color:var(--btnink)!important;font:17px var(--disp);text-decoration:none}
+.big.b2{background-color:#3b93dd;border-color:#1763a8;color:#fff!important}
+.rest{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.rest li{display:grid;grid-template-columns:54px 26px minmax(0,1fr);gap:4px;align-items:center;padding:10px 10px;border-top:1px solid var(--line);background:var(--card1);cursor:pointer;min-height:44px}
+.rest li:first-child{border-top:0}.rest li.past{opacity:.45}.rest li.nxt{background:var(--tint);font-weight:700}.rest li.skip span:last-child{text-decoration:line-through}
+.rest b{font:15px var(--disp);font-weight:400;color:var(--deep);font-variant-numeric:tabular-nums}
+.stop:not(.open) .xtra{display:none}.stop .one{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.stop.open .one{display:block}
+.morebtn{border:1px solid var(--line);border-radius:12px;background:var(--chip);color:var(--deep);padding:3px 11px;font-size:11px;font-weight:700}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 4px}
+.bnav{display:none}
+.fs{position:fixed!important;left:0;right:0;top:0!important;bottom:0;z-index:200!important;margin:0!important;border-radius:0!important;border:0!important;display:flex;flex-direction:column;background:var(--paper)}
+.fs h4{padding-top:calc(9px + env(safe-area-inset-top));font-size:17px}.fs h4 button{padding:7px 14px!important;font-size:13px!important}
+.fs .mapbox{flex:1;height:auto!important}.fs .in{display:none}.fs .legend{padding-bottom:calc(8px + env(safe-area-inset-bottom));font-size:12.5px}
+#tripbox h4{display:flex;flex-wrap:wrap;gap:4px 5px;align-items:center}#tripbox h4 button:first-of-type{margin-left:auto}#tripbox h4 button{font:11px var(--body);border:1px solid #fff;border-radius:9px;background:rgba(255,255,255,.25);color:#fff;padding:1px 8px}
+@media(max-width:560px){#tripmap{height:58vh}body{font-size:14px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}nav[role=tablist]{display:none}.sheet{border-radius:12px}
+ .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background-color:#1f78c8;border-top:1px solid #fff;padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -3px 10px rgba(0,0,0,.25)}
+ :root[data-skin=loud] .bnav{background-color:#7a2cff}
+ .bnav button{border:0;background:none;color:#e6f2fc;font:11px var(--body);padding:6px 0 4px;border-radius:10px;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:1px}
+ .bnav button i{font:normal 19px/1 var(--body)}.bnav button[aria-selected=true]{background:rgba(255,255,255,.25);color:#fff;font-weight:700}
+ .btn,.morebtn,.stamp{padding:8px 14px;font-size:13px;border-radius:14px}.more{gap:10px 16px;font-size:13px}.more a,.more button{font-size:13px;padding:4px 0}
+ .days button{padding:9px 14px}.hero h2{font-size:24px}.big{flex:1;text-align:center}}
+</style>
+<section id="v-today">
+  <div id="today"></div>
+</section>
+
+<section id="v-plan" hidden>
   <div class="days" id="days" role="group" aria-label="Choose a day"></div>
   <div class="cols">
     <div class="dayhead" id="dayhead"></div>
@@ -185,10 +220,16 @@ nav button[aria-selected=true]{background:var(--paper);color:var(--deep);text-sh
 .wkh{font-size:11px;color:var(--mute);min-height:17px;margin-top:3px}
 .count{color:var(--mute);margin:0 0 8px}
 </style>
+<section id="v-more" hidden>
+  <h2 style="font-size:24px;color:var(--deep)">More</h2>
+  <div class="menu"><button class="big b2 gloss" type="button" data-view="book">To book</button><button class="big b2 gloss" type="button" data-view="passport">Passport</button></div>
+  <div id="morebox"></div>
+</section>
+
 <section id="v-trip" hidden>
   <div class="tbar" id="tbar" role="group" aria-label="Days shown"></div>
   <div class="tbar" id="cbar" role="group" aria-label="Other places from the guide"></div>
-  <div class="box" style="margin-bottom:6px"><div id="tripmap" class="mapbox" role="application" aria-label="Map of every stop on the trip"></div></div>
+  <div class="box" id="tripbox" style="margin-bottom:6px"><h4 class="gloss">Trip map <button id="triploc" type="button">Find me</button><button id="tripfs" type="button">Full screen</button></h4><div id="tripmap" class="mapbox" role="application" aria-label="Map of every stop on the trip"></div></div>
   <p style="font-size:11px;color:var(--mute);margin:0">Numbered pins are the plan. Pins with a symbol are other places from the guide; switch a type on above. <span class="mapsrc"></span></p>
   <div id="nearbox"></div>
 </section>
@@ -241,6 +282,13 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:ce
 .b80{display:inline-flex;border:1px solid #fff;outline:1px solid #666;font:700 9px/13px Verdana,sans-serif;color:#fff}
 .b80 span{padding:0 5px;background:#ff7a00}.b80 em{font-style:normal;padding:0 5px;background:#6a7a86}
 </style>
+<div class="bnav" role="navigation" aria-label="Sections">
+  <button type="button" data-view="today" aria-selected="true"><i>★</i>Today</button>
+  <button type="button" data-view="plan" aria-selected="false"><i>☰</i>Days</button>
+  <button type="button" data-view="trip" aria-selected="false"><i>⌖</i>Map</button>
+  <button type="button" data-view="guide" aria-selected="false"><i>☕</i>Guide</button>
+  <button type="button" data-view="more" aria-selected="false"><i>⋯</i>More</button>
+</div>
 <footer>
   <span class="b80"><span>LDN</span><em>2026 to 2027</em></span>
   <span class="b80"><span>TAGS</span><em>CLOUD INSIDE</em></span>
@@ -265,7 +313,7 @@ var $=function(i){return document.getElementById(i)},D=null,FLAT=[];
 var DAYN=['Tue 29','Wed 30','Thu 31','Fri 1','Sat 2','Sun 3','Mon 4','Tue 5'],T0=Date.UTC(2026,11,29),ND=8;
 var CATS={all:'Everything',caf:'Cafes',eat:'Restaurants',mus:'Museums',nit:'Nightlife',shp:'Shops',pho:'Photo spots'};
 var INK=['#444b9c','#1f5fa8','#8a2a1c','#2c6b2f','#6a3d9a','#b35a00','#0f6b6b','#a31f5c'];
-var S={view:'plan',day:0,cat:'all',tag:'',q:'',on:''};
+var S={view:'today',day:0,cat:'all',tag:'',q:'',on:''};
 var CAT={caf:{c:'#8a5a2b',g:'☕',n:'Cafes'},eat:{c:'#d0342c',g:'🍴',n:'Restaurants'},mus:{c:'#6a3d9a',g:'🏛',n:'Museums'},nit:{c:'#1b1b3a',g:'🍸',n:'Nightlife'},shp:{c:'#0f8a5f',g:'🛍',n:'Shops'},pho:{c:'#e08a00',g:'📷',n:'Photo spots'},stay:{c:'#5b6770',g:'🛏',n:'Lodging'},plan:{c:'#5b6770',g:'✈',n:'Travel'}};
 function catOf(c){return CAT[c]||{c:'#1f78c8',g:'•',n:'Other'}}
 function dist(a,b){var k=Math.cos(51.5*Math.PI/180),dx=(a[1]-b[1])*111320*k,dy=(a[0]-b[0])*110540;return Math.sqrt(dx*dx+dy*dy)}
@@ -289,12 +337,12 @@ function nowState(){var now=Date.now(),cur=null,nxt=null;
   if(now<T0||now>T0+(ND+.2)*864e5)return null;
   for(var i=0;i<FLAT.length;i++){if(FLAT[i].at<=now)cur=FLAT[i];else{nxt=FLAT[i];break}}
   return{cur:cur,nxt:nxt,now:now}}
-function goStop(f){S.day=f.di;drawDays();drawDay();setView('plan');var e=$('s'+f.ri)||document.querySelector('[data-has~="s'+f.ri+'"]');if(e){e.scrollIntoView({block:'start',behavior:'smooth'});e.classList.add('flash');setTimeout(function(){e.classList.remove('flash')},1600)}}
+function goStop(f){fsOff();S.day=f.di;drawDays();drawDay();setView('plan');var e=$('s'+f.ri)||document.querySelector('[data-has~="s'+f.ri+'"]');if(e){e.classList.add('open');var mb=e.querySelector('.morebtn');if(mb)mb.textContent='Less';e.scrollIntoView({block:'start',behavior:'smooth'});e.classList.add('flash');setTimeout(function(){e.classList.remove('flash')},1600)}}
 function tick(){var t=Date.UTC(2026,11,29,9,15)-Date.now();
   if(t>0){var d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4);$('cdl').textContent='Landing in';$('cd').textContent=d+'d '+h+'h '+m+'m'}
   else if(Date.now()<T0+ND*864e5){$('cdl').textContent='Trip day';$('cd').textContent=Math.min(ND,Math.floor((Date.now()-T0)/864e5)+1)+' of '+ND}
   else{$('cdl').textContent='Trip';$('cd').textContent='Done'}
-  if(!D)return;var st=nowState(),box=$('now');box.textContent='';box.hidden=!st||(!st.cur&&!st.nxt);
+  if(!D)return;var st=nowState(),box=$('now');box.textContent='';box.hidden=!st||(!st.cur&&!st.nxt)||S.view!=='plan';if(S.view==='today')drawToday();
   document.querySelectorAll('.stop.cur').forEach(function(e){e.classList.remove('cur')});
   if(box.hidden)return;
   function part(lbl,f,extra){var w=el('div');w.appendChild(el('h5',null,lbl));
@@ -309,8 +357,25 @@ function tick(){var t=Date.UTC(2026,11,29,9,15)-Date.now();
   var lt=new Date(st.now);box.appendChild(el('div','lt','London time '+('0'+lt.getUTCHours()).slice(-2)+':'+('0'+lt.getUTCMinutes()).slice(-2)+', '+DAYN[Math.min(ND-1,Math.floor((st.now-T0)/864e5))]));
   if(st.cur&&st.cur.di===S.day){var e=$('s'+st.cur.ri);if(e)e.classList.add('cur')}}
 
-function setView(v){S.view=v;['plan','trip','guide','book','passport'].forEach(function(x){$('v-'+x).hidden=x!==v});
-  document.querySelectorAll('nav button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.view===v)});
+function drawToday(){var box=$('today');if(!D)return;box.textContent='';var now=Date.now(),st=nowState(),di=now<T0?0:Math.min(ND-1,Math.floor((now-T0)/864e5)),f=null,lbl='';
+  if(st&&st.nxt){f=st.nxt;lbl='Next stop'}else if(st&&st.cur){f=st.cur;lbl='Now, and the last stop of the trip'}else if(now<T0){f=FLAT[0];lbl='First stop of the trip'}
+  if(f&&lbl==='Next stop'&&f.di!==di&&st.cur)lbl='Next stop, tomorrow';
+  var d=D.days[di],hd=el('div','dayhead');hd.appendChild(el('div','date',now<T0?'The trip starts '+d.date:d.date));hd.appendChild(el('h2',null,d.h));box.appendChild(hd);
+  if(f){var r=f.r,hero=el('div','hero');hero.appendChild(el('div','lbl',lbl));
+    var mn=Math.round((f.at-now)/6e4),wh=r.t+(mn>0&&mn<600?' · in '+(mn>=90?'about '+Math.round(mn/60)+' hours':mn+' min'):'');hero.appendChild(el('div','when',wh));
+    hero.appendChild(el('h2',null,(r.c&&CAT[r.c]?CAT[r.c].g+' ':'')+r.n));
+    if(r.plan)hero.appendChild(el('p',null,r.plan));
+    if(st&&st.cur&&st.cur!==f){var rows=D.days[st.cur.di].rows,lg='';if(st.cur.di===f.di)for(var j=st.cur.ri+1;j<f.ri;j++)if(rows[j].leg){lg=rows[j].leg+(rows[j].fare?' · '+rows[j].fare:'');break}
+      hero.appendChild(el('p','sub','From '+st.cur.r.n+(lg?': '+lg:'')))}
+    if(ME&&r.ll){var dm=dist(ME,r.ll);hero.appendChild(el('p','sub','From here: about '+walkMin(dm)+' min on foot ('+(dm<1000?Math.round(dm/10)*10+' m':(dm/1000).toFixed(1)+' km')+', estimated from the straight-line distance)'))}
+    var mt=el('div','meta');if(r.hrs)mt.appendChild(el('span','pill hrs','Open today '+r.hrs));if(r.cost)mt.appendChild(el('span','pill cost',r.cost));if(mt.children.length)hero.appendChild(mt);
+    var go=el('div','go');if(r.ll)go.appendChild(link(fromHere(r.ll),'Route from here','big gloss'));var ob=el('button','big b2 gloss','Open this stop');ob.type='button';ob.onclick=function(){goStop(f)};go.appendChild(ob);hero.appendChild(go);box.appendChild(hero)}
+  box.appendChild(el('div','bk-day',now<T0?'The first day':'The whole day'));var ul=el('ul','rest');
+  d.rows.forEach(function(r,ri){if(r.leg||!r.n)return;var li=el('li',(r.skip?'skip ':'')+(f&&f.r===r?'nxt ':'')+(mins(r.t)!=null&&T0+di*864e5+mins(r.t)*6e4<now&&!(f&&f.r===r)?'past':''));
+    li.appendChild(el('b',null,r.t||'+'));li.appendChild(el('span',null,r.c&&CAT[r.c]&&r.map?CAT[r.c].g:''));li.appendChild(el('span',null,r.n));li.onclick=function(){goStop({di:di,ri:ri})};ul.appendChild(li)});
+  box.appendChild(ul)}
+function setView(v){S.view=v;['today','plan','trip','guide','book','passport','more'].forEach(function(x){$('v-'+x).hidden=x!==v});window.scrollTo(0,0);if(v==='today')drawToday();if(v==='plan'&&DAYMAP){DAYMAP.resize();DAYMAP.fit(FITPTS)}
+  var hi=v==='book'||v==='passport'?'more':v;document.querySelectorAll('nav [data-view]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.view===v)});document.querySelectorAll('.bnav [data-view]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.view===hi)});
   if(v==='trip')drawTrip();if(v==='guide')drawGuide();if(v==='book')drawBook();if(v==='passport')drawPass()}
 
 function drawDays(){var box=$('days');box.textContent='';var td=Math.floor((Date.now()-T0)/864e5);
@@ -338,14 +403,15 @@ function drawDay(){var d=D.days[S.day],hd=$('dayhead'),ls=$('stops');hd.textCont
     dg.appendChild(el('b',null,r.t||'+'));dg.appendChild(el('span',null,r.t?'stop '+n:'optional'));
     s.appendChild(dg);var b=el('div'),h=el('h3');h.appendChild(link(r.map,r.n));
     if(r.tt)h.appendChild(el('span','new','TIKTOK PICK'));if(r.skip)h.appendChild(el('span','new','SKIPPED'));b.appendChild(h);
-    if(r.w)b.appendChild(el('p',null,r.w));if(r.d)b.appendChild(el('p','see',r.d));if(r.plan)b.appendChild(el('p','plan',r.plan));
+    if(r.plan)b.appendChild(el('p','plan',r.plan));if(r.w)b.appendChild(el('p','one',r.w));if(r.d)b.appendChild(el('p','see xtra',r.d));
     var m=el('div','meta');
     if(r.hrs)m.appendChild(el('span','pill hrs','Open today '+r.hrs));
     if(r.cost)m.appendChild(el('span','pill cost',r.cost));
-    if(r.alt)m.appendChild(el('span','pill alt','Backup: '+r.alt));
-    m.appendChild(link(r.map,'Map','btn gloss'));if(r.site)m.appendChild(link(r.site,'Site','btn b2 gloss'));
-    m.appendChild(stampBtn(skey(d,r)));
-    b.appendChild(m);b.appendChild(moreRow(d,r,b));s.appendChild(b);ls.appendChild(s);
+    if(r.alt)m.appendChild(el('span','pill alt xtra','Backup: '+r.alt));
+    if(r.ll)m.appendChild(link(fromHere(r.ll),'Route','btn gloss'));
+    var mb=el('button','morebtn','More');mb.type='button';(function(s,mb){mb.onclick=function(){mb.textContent=s.classList.toggle('open')?'Less':'More'}})(s,mb);m.appendChild(mb);
+    var x2=el('div','meta xtra');x2.appendChild(link(r.map,'Map','btn b2 gloss'));if(r.site)x2.appendChild(link(r.site,'Site','btn b2 gloss'));x2.appendChild(stampBtn(skey(d,r)));
+    b.appendChild(m);b.appendChild(x2);var mr=moreRow(d,r,b);mr.classList.add('xtra');b.appendChild(mr);s.appendChild(b);ls.appendChild(s);
     (function(r){s.addEventListener('click',function(e){if(e.target.closest('a,button,input,label'))return;if(DAYMAP&&r.ll)DAYMAP.focus(r.ll)})})(r);
     if(r.ll&&!r.skip)pts.push({n:n,name:r.n,ll:r.ll,ri:i,map:r.map,c:r.c});i++}
   drawRoute(pts);
@@ -359,7 +425,7 @@ function drawDay(){var d=D.days[S.day],hd=$('dayhead'),ls=$('stops');hd.textCont
     sp2.appendChild(el('div','cap','Full adult prices, taking the lowest where there is a range. The bar compares this day with the dearest day. Food and drink are not included.'))}}
 
 function moreRow(d,r,host){var w=el('div','more');
-  if(r.ll){w.appendChild(link(fromHere(r.ll),'Route from here'));w.appendChild(link(pano(r.ll),'Street View'))}
+  if(r.ll){w.appendChild(link(pano(r.ll),'Street View'))}
   if(r.ll){var lb=el('button',null,'Live info');lb.type='button';lb.onclick=function(){liveInfo(r,host,S.day,lb)};w.appendChild(lb)}
   var sk=el('button',null,r.skip?'Unskip':'Skip');sk.type='button';sk.onclick=function(){var k=ekey(d,r),e=EDIT[k]||{};if(e.skip)delete e.skip;else e.skip=1;setEdit(k,e)};w.appendChild(sk);
   if(r.t0){var tb=el('button',null,'Change time');tb.type='button';tb.onclick=function(){var f=el('span','tedit'),inp=el('input'),ok=el('button',null,'Save'),rs=el('button',null,'Reset');inp.type='time';inp.value=('0'+r.t).slice(-5);inp.setAttribute('aria-label','New time for '+r.n);ok.type=rs.type='button';
@@ -408,6 +474,7 @@ if(true){GMap.prototype={
     if(pop)l.addListener('click',function(e){self.info.setContent(pop());self.info.setPosition(e.latLng);self.info.open({map:self.map})});this.items.push(l)},
   fit:function(lls){if(!lls.length)return;var g=google.maps,b=new g.LatLngBounds(),m=this.map,self=this;lls.forEach(function(q){b.extend({lat:q[0],lng:q[1]})});clearTimeout(this.ft);
     var go=function(n){m.fitBounds(b,36);g.event.addListenerOnce(m,'idle',function(){var z=m.getZoom();if(z>16)m.setZoom(16);else if(z<10&&n<3)self.ft=setTimeout(function(){go(n+1)},400)})};this.ft=setTimeout(function(){go(0)},60)},
+  focusSoft:function(ll){this.map.setCenter({lat:ll[0],lng:ll[1]})},
   focus:function(ll){this.map.panTo({lat:ll[0],lng:ll[1]});if(this.map.getZoom()<16)this.map.setZoom(16)},center:function(){var c=this.map.getCenter();return[c.lat(),c.lng()]},
   me:function(ll,acc,pan){var g=google.maps;if(this.meM){this.meM.setMap(null);this.meC.setMap(null)}this.meM=new g.Marker({position:{lat:ll[0],lng:ll[1]},map:this.map,zIndex:999,title:'Current position',icon:{path:g.SymbolPath.CIRCLE,scale:7,fillColor:'#1a73e8',fillOpacity:1,strokeColor:'#fff',strokeWeight:3}});
     this.meC=new g.Circle({center:{lat:ll[0],lng:ll[1]},radius:acc||30,map:this.map,strokeOpacity:0,fillColor:'#1a73e8',fillOpacity:.15,clickable:false});if(pan){this.map.panTo({lat:ll[0],lng:ll[1]});if(this.map.getZoom()<15)this.map.setZoom(15)}},
@@ -426,6 +493,7 @@ LMap.prototype={
     if(kind==='bus'||kind==='train')Lf.polyline(p,{color:'#fff',weight:9,interactive:false}).addTo(this.g);
     var l=Lf.polyline(p,kind==='walk'?{color:col,weight:4,dashArray:'2 7',lineCap:'round'}:kind==='direct'?{color:col,weight:2,dashArray:'6 6'}:{color:col,weight:5}).addTo(this.g);if(pop)l.bindPopup(pop)},
   fit:function(lls){this.map.invalidateSize();if(lls.length)this.map.fitBounds(window.L.latLngBounds(lls).pad(.15),{maxZoom:16,animate:false})},
+  focusSoft:function(ll){this.map.setView(ll,this.map.getZoom(),{animate:false})},
   focus:function(ll){this.map.setView(ll,Math.max(16,this.map.getZoom()))},center:function(){var c=this.map.getCenter();return[c.lat,c.lng]},
   me:function(ll,acc,pan){var Lf=window.L;if(this.meL)this.map.removeLayer(this.meL);this.meL=Lf.layerGroup([Lf.circle(ll,{radius:acc||30,stroke:false,fillColor:'#1a73e8',fillOpacity:.15}),Lf.circleMarker(ll,{radius:7,color:'#fff',weight:3,fillColor:'#1a73e8',fillOpacity:1})]).addTo(this.map);if(pan)this.map.setView(ll,Math.max(15,this.map.getZoom()))},
   transit:function(on){if(on)this.tr.addTo(this.map);else this.map.removeLayer(this.tr)},dark:function(){},resize:function(){this.map.invalidateSize()}};
@@ -470,10 +538,10 @@ function nearMe(keep){var M=TRIPMAP;if(!M)return;var box=$('nearbox');
   if(!navigator.geolocation){fallback('Near the middle of the map');return}
   navigator.geolocation.getCurrentPosition(function(p){ME=[p.coords.latitude,p.coords.longitude];MEACC=p.coords.accuracy;
     if(dist(ME,[51.51,-.12])>60000){fallback('Current position is outside London, so near the middle of the map')}else{M.me(ME,MEACC,false);show(ME,'Near the current position');NEAR.label='Near the current position'}},function(){fallback('Position not available, so near the middle of the map')},{enableHighAccuracy:true,timeout:12000})}
-function locate(){var b=$('maploc');if(WATCH!==null){navigator.geolocation.clearWatch(WATCH);WATCH=null;b.textContent='Find me';b.setAttribute('aria-pressed',false);return}
+function locate(){var b=$('maploc'),b2=$('triploc');if(WATCH!==null){navigator.geolocation.clearWatch(WATCH);WATCH=null;b.textContent=b2.textContent='Find me';b.setAttribute('aria-pressed',false);return}
   if(!navigator.geolocation){$('routenote').textContent='This browser does not share a position.';return}var first=true;
-  WATCH=navigator.geolocation.watchPosition(function(p){ME=[p.coords.latitude,p.coords.longitude];MEACC=p.coords.accuracy;b.textContent='Following';b.setAttribute('aria-pressed',true);
-    var far=dist(ME,[51.51,-.12])>60000;[DAYMAP,TRIPMAP].forEach(function(M){if(M)M.me(ME,MEACC,first&&M===DAYMAP&&!far)});if(first&&far)$('routenote').textContent='The current position is outside London, so the map stays on the plan. ';first=false;tick()},
+  WATCH=navigator.geolocation.watchPosition(function(p){ME=[p.coords.latitude,p.coords.longitude];MEACC=p.coords.accuracy;b.textContent=b2.textContent='Following';b.setAttribute('aria-pressed',true);
+    var far=dist(ME,[51.51,-.12])>60000;[DAYMAP,TRIPMAP].forEach(function(M){if(M)M.me(ME,MEACC,first&&!far&&(M===(S.view==='trip'?TRIPMAP:DAYMAP)))});if(first&&far)$('routenote').textContent='The current position is outside London, so the map stays on the plan. ';first=false;tick()},
    function(){$('routenote').textContent='The position could not be read. Allow location for this site and try again.';navigator.geolocation.clearWatch(WATCH);WATCH=null;b.textContent='Find me'},{enableHighAccuracy:true,maximumAge:10000,timeout:20000})}
 
 function drawTops(){var box=$('tops');if(box.children.length)return;
@@ -516,7 +584,7 @@ function drawPass(){var ls=$('pplist');ls.textContent='';var all=0,done=0;
       b.onclick=function(){if(stamps[key])delete stamps[key];else stamps[key]=1;save('ldn-stamps',stamps);drawPass()};g.appendChild(b)});ls.appendChild(g)});
   $('ppline').textContent=done+' of '+all+' stops stamped.';$('ppbar').style.width=(all?100*done/all:0)+'%'}
 
-var HASH={'trip-map':'trip',guide:'guide','to-book':'book',passport:'passport'};
+var HASH={today:'today',more:'more','trip-map':'trip',guide:'guide','to-book':'book',passport:'passport'};
 function fromHash(){var h=location.hash.slice(1);if(HASH[h]){setView(HASH[h]);return}
   var i=D.days.findIndex(function(d){return d.k===h});if(i>-1){S.day=i;drawDays();drawDay();setView('plan');tick()}}
 
@@ -526,11 +594,17 @@ function start(st){if(st&&st.view)for(var k in S)if(k in st)S[k]=st[k];
     if(!st||!st.view){var di=Math.floor((Date.now()-T0)/864e5);if(di>0&&di<ND)S.day=di}
     $('odo').textContent=D.days.reduce(function(a,d){return a+d.rows.filter(function(r){return r.map}).length},0)+' stops';
     var sel=$('openon');DAYN.forEach(function(d,i){var o=el('option',null,'Open on '+d);o.value=i;sel.appendChild(o)});sel.value=S.on;$('q').value=S.q;
-    drawDays();drawDay();setView(S.view);if(location.hash)fromHash();tick()})
+    $('morebox').appendChild(document.querySelector('.keybox'));drawDays();drawDay();setView(S.view);if(location.hash)fromHash();tick()})
   .catch(function(){$('dayhead').textContent='The trip data did not load. Reload the page to try again.'})}
 
-document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){if(!D)return;var v=b.dataset.view;setView(v);var h=v==='plan'?D.days[S.day].k:v==='book'?'to-book':v==='trip'?'trip-map':v;try{history.replaceState(null,'','#'+h)}catch(e){}}});
-$('mapbig').onclick=function(){var c=document.querySelector('.cols'),b=c.classList.toggle('big');this.textContent=b?'Smaller':'Bigger';if(DAYMAP){DAYMAP.resize();DAYMAP.fit(FITPTS)}};
+document.querySelectorAll('[data-view]').forEach(function(b){b.onclick=function(){if(!D)return;var v=b.dataset.view;setView(v);var h=v==='plan'?D.days[S.day].k:v==='book'?'to-book':v==='trip'?'trip-map':v;try{history.replaceState(null,'','#'+h)}catch(e){}}});
+function fsSet(box,btn,M,on,idle){box.classList.toggle('fs',on);document.body.style.overflow=on?'hidden':'';btn.textContent=on?'Close map':idle;if(M){var c=M.center();setTimeout(function(){M.resize();if(c&&c[0])M.focusSoft(c)},80)}}
+function fsOff(){if($('routebox').classList.contains('fs'))fsSet($('routebox'),$('mapbig'),DAYMAP,false,'Full screen');if($('tripbox').classList.contains('fs'))fsSet($('tripbox'),$('tripfs'),TRIPMAP,false,'Full screen')}
+var PHONE=function(){return window.innerWidth<=800};if(PHONE())$('mapbig').textContent='Full screen';
+$('mapbig').onclick=function(){if(PHONE()||$('routebox').classList.contains('fs')){fsSet($('routebox'),this,DAYMAP,!$('routebox').classList.contains('fs'),'Full screen');return}var c=document.querySelector('.cols'),b=c.classList.toggle('big');this.textContent=b?'Smaller':'Bigger';if(DAYMAP){DAYMAP.resize();DAYMAP.fit(FITPTS)}};
+$('tripfs').onclick=function(){fsSet($('tripbox'),this,TRIPMAP,!$('tripbox').classList.contains('fs'),'Full screen')};
+$('triploc').onclick=function(){locate()};
+addEventListener('keydown',function(e){if(e.key==='Escape')fsOff()});
 $('maptr').onclick=function(){TRON=!TRON;this.textContent=TRON?'Transit on':'Transit off';this.setAttribute('aria-pressed',TRON);if(DAYMAP)DAYMAP.transit(TRON);if(TRIPMAP)TRIPMAP.transit(TRON)};
 $('maploc').onclick=function(){locate()};
 $('syncout').onclick=function(){var code=btoa(unescape(encodeURIComponent(JSON.stringify({s:stamps,b:booked,e:EDIT}))));$('synctext').value=code;var done=function(t){$('syncstat').textContent=t};
