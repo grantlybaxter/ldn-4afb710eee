@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest-draft.json">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="London trip">
-<meta name="theme-color" content="#ff2f93">
+<meta name="theme-color" content="#7d6a4a">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>London trip</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -689,6 +690,17 @@ nav[role=tablist]{background:url(a-leo3.webp) 50% 50%/900px auto!important}
 .plh{font-size:24px;color:var(--ink);margin:22px 0 6px}.spd{font-size:14px;color:var(--pk);font-weight:700;padding:3px 0 0}#costline{padding-left:2px!important}.quick .lateb{margin-top:14px}
 @media(min-width:561px){#splog{max-width:620px}.spc{grid-template-columns:repeat(8,1fr)}}
 .fold summary,.plh{font-variant-numeric:lining-nums}
+
+/* ---- Pass 8: collage to the very edges on the Home Screen; Safari's own bars take the leopard's color; the bar's leopard holds still while the icons swipe */
+html{background:#7d6a4a!important}
+@media(max-width:560px){
+ body{padding-top:10px!important}
+ body::before,:root[data-skin=loud] body::before{background:#7d6a4a url(a-wall2s.webp) 50% -14px/560px auto}
+ body::after{content:"";display:block!important;position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top);z-index:60;opacity:1!important;pointer-events:none;background:url(a-wall2s.webp) 50% -16px/560px auto!important}
+ .top{padding-top:calc(16px + env(safe-area-inset-top))!important}
+ .days{top:env(safe-area-inset-top)!important}
+ .bnav,:root[data-skin=loud] .bnav{background:#7d6a4a url(a-leo3.webp) 50% 50%/560px auto!important;background-attachment:scroll!important}
+}
 /*THEME:END*/
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="worn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3.35"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
@@ -933,7 +945,7 @@ function placeData(n,ll){var c=PL[n];if(c&&c.v===3&&Date.now()-c.at<12*36e5)retu
 function seen(e,f){if(!GM||!window.IntersectionObserver)return;var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();f()}},{rootMargin:'250px'});io.observe(e)}
 function phSlot(host,cat,before,r){var f=el('figure','ph wait');f.innerHTML=art(cat,r);f.setAttribute('aria-hidden','true');host.insertBefore(f,before||host.firstChild);return f}
 function addPhoto(host,n,ll,before){var f=host.querySelector('.ph');if(!ll||(f&&!f.classList.contains('wait'))||(f&&f.dataset.go))return;if(!f)f=phSlot(host,'plan',before);f.dataset.go=1;
-  placeData(n,ll).then(function(v){if(!v.photo)return;var im=el('img');im.alt='Photo of '+n;im.decoding='async';im.onload=function(){f.textContent='';f.classList.remove('wait');f.removeAttribute('aria-hidden');f.appendChild(im);if(v.credit)f.appendChild(el('figcaption',null,'Photo: '+v.credit+', via Google'))};im.src=v.photo}).catch(function(){delete f.dataset.go})}
+  placeData(n,ll).then(function(v){if(!v.photo)return;var im=el('img');im.alt='Photo of '+n;im.decoding='async';im.onload=function(){f.textContent='';f.classList.remove('wait');f.removeAttribute('aria-hidden');f.appendChild(im);};im.src=v.photo}).catch(function(){delete f.dataset.go})}
 function liveInfo(r,host,di,btn){
   if(!GM||!window.google){var o=host.querySelector('.live');if(o)o.remove();var x=el('div','live');x.style.display='block';x.textContent='Live info needs the Google map. Save a Google Maps key under Map settings first.';host.appendChild(x);return}
   if(btn)btn.textContent='Loading';
@@ -1163,6 +1175,8 @@ if(KEY){$('keystat').textContent='Loading Google Maps.';window.gm_authFailure=fu
   window.__gm=function(){GM=true;$('keystat').textContent='Using Google Maps.';once()};var sc=document.createElement('script');sc.src='https://maps.googleapis.com/maps/api/js?'+(KEY==='nokey'?'':'key='+encodeURIComponent(KEY)+'&')+'v=weekly&callback=__gm';sc.async=true;sc.onerror=function(){$('keystat').textContent='Google Maps did not load, so the map is using OpenStreetMap.';once()};document.head.appendChild(sc);setTimeout(once,6000)}
 else{$('keystat').textContent='No Google key saved, so the map is using OpenStreetMap.';once()}
 })();
+
+(function(){var c=document.querySelector('.credits'),d=c&&c.closest('details');if(!d)return;var g=el('p','gcred');c.appendChild(g);d.addEventListener('toggle',function(){if(!d.open)return;var PL={};try{PL=JSON.parse(localStorage.getItem('ldn-places')||'{}')}catch(e){}var t=Object.keys(PL).filter(function(k){return PL[k]&&PL[k].credit}).sort().map(function(k){return k+': '+PL[k].credit});g.textContent=t.length?'Photographs of places, via Google. '+t.join('; ')+'.':''})})();
 </script>
 </body>
 </html>
