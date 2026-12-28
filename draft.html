@@ -508,7 +508,13 @@ footer .b80{display:none}.introbtn,.introbtn2{color:#c4126a;font-weight:700}
  :root[data-skin] .hero{padding:24px 14px 22px 138px;min-height:236px}.lcd{width:116px;left:10px}.lcd b{font-size:23px}.hero h2{font-size:31px}.hero .go{flex-direction:column;align-items:stretch}.hero .big{justify-content:center}.hero .ph{margin-left:-124px!important;margin-top:14px!important}
  .dayhead h2{font-size:23px}.stop h3,.card h3{font-size:23px}#routebox:not(.fs) .mapbox{height:30vh!important}h2[style]{font-size:32px!important}}
 
-.meter.bar{width:260px;max-width:100%;height:20px;margin-bottom:12px}.days button[aria-pressed=true]:nth-child(n){background:#ffe14d;color:#141b4d;text-shadow:none}.days button.today::after{background:#ff2f93}.dayhead.sm h2{font-size:22px}.dayhead.sm{padding-top:22px;padding-bottom:20px}/*THEME:END*/
+.meter.bar{width:260px;max-width:100%;height:20px;margin-bottom:12px}.days button[aria-pressed=true]:nth-child(n){background:#ffe14d;color:#141b4d;text-shadow:none}.days button.today::after{background:#ff2f93}.dayhead.sm h2{font-size:22px}.dayhead.sm{padding-top:22px;padding-bottom:20px}
+.days button[aria-pressed=true] small{color:#141b4d!important}.days::before{width:100%}
+.btn{white-space:nowrap}
+@media(min-width:561px){nav[role=tablist]{background:url(a-leo.jpg) 0 0/300px;border:4px solid #fff;padding:0 6px 8px;margin-top:34px}nav button img{margin-top:-26px}.days button{flex:1 1 0;width:auto;max-width:none;height:112px}.days button small{font-size:15px}.days button b{font-size:34px}.days button[aria-pressed=true]:nth-child(n){transform:scale(1.08,1.12)}.days{padding-bottom:20px}
+ .card .ph img{aspect-ratio:16/11}.bd .ph img{aspect-ratio:16/7}}
+@media(max-width:560px){.logo{width:57vw}.mini{font-size:14px!important;padding:9px 17px 9px 11px!important}.hero .go{margin-left:-124px;flex-direction:row}.hero .big{padding:14px 12px!important;font-size:15px!important}}
+/*THEME:END*/
 </style>
 <div class="bnav" role="navigation" aria-label="Sections">
   <button type="button" data-view="today" aria-selected="true"><i data-ic="today"></i>Today</button>
@@ -646,7 +652,7 @@ function drawDay(){var d=D.days[S.day],hd=$('dayhead'),ls=$('stops');hd.textCont
     var mb=el('button','morebtn','Full details');mb.type='button';(function(s,mb,r,b){var o1=b.querySelector('.one');if(o1)o1.onclick=function(){mb.click()};mb.onclick=function(){var on=s.classList.toggle('open');mb.textContent=on?'Show less':'Full details';if(on)addPhoto(b,r.n,r.ll,b.querySelector('.meta'))}})(s,mb,r,b);m.appendChild(mb);
     var x2=el('div','acts xtra');x2.appendChild(link(r.map,'Map'));if(r.site)x2.appendChild(link(r.site,'Website'));var mr=moreRow(d,r,b);while(mr.firstChild)x2.appendChild(mr.firstChild);x2.appendChild(stampBtn(skey(d,r)));
     b.appendChild(m);var cb1=costBlock(r.cost);if(cb1)b.appendChild(cb1);b.appendChild(x2);s.appendChild(b);ls.appendChild(s);
-    seen(s,function(){addPhoto(b,r.n,r.ll,b.querySelector('.meta'))});(function(r){s.addEventListener('click',function(e){if(e.target.closest('a,button,input,label'))return;if(DAYMAP&&r.ll)DAYMAP.focus(r.ll)})})(r);
+    (function(s,b,r){seen(s,function(){addPhoto(b,r.n,r.ll,b.querySelector('.meta'))})})(s,b,r);(function(r){s.addEventListener('click',function(e){if(e.target.closest('a,button,input,label'))return;if(DAYMAP&&r.ll)DAYMAP.focus(r.ll)})})(r);
     if(r.ll&&!r.skip)pts.push({n:n,name:r.n,ll:r.ll,ri:i,map:r.map,c:r.c});i++}
   drawRoute(pts);
   $('rain').textContent=d.rain||'Nothing extra needed.';
