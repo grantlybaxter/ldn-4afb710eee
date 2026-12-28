@@ -64,6 +64,7 @@ nav button[aria-selected=true]{background:var(--paper);color:var(--deep);text-sh
   <button role="tab" class="gloss" data-view="guide" aria-selected="false">Place guide</button>
   <button role="tab" class="gloss" data-view="book" aria-selected="false">To book</button>
   <button role="tab" class="gloss" data-view="passport" aria-selected="false">Passport</button>
+  <button role="tab" class="gloss" data-view="cost" aria-selected="false">Costs</button>
   <button role="tab" class="gloss" data-view="more" aria-selected="false">Settings</button>
 </nav>
 
@@ -223,7 +224,7 @@ nav button[aria-selected=true]{background:var(--paper);color:var(--deep);text-sh
 </style>
 <section id="v-more" hidden>
   <h2 style="font-size:24px;color:var(--deep)">More</h2>
-  <div class="menu"><button class="big b2 gloss" type="button" data-view="book">To book</button><button class="big b2 gloss" type="button" data-view="passport">Passport</button></div>
+  <div class="menu"><button class="big b2 gloss" type="button" data-view="book">To book</button><button class="big b2 gloss" type="button" data-view="passport">Passport</button><button class="big b2 gloss" type="button" data-view="cost">Costs</button></div>
   <div class="skin sk2" role="group" aria-label="Look">Look <button class="gloss" data-skin="aqua" aria-pressed="true">Aqua</button><button class="gloss" data-skin="loud" aria-pressed="false">Loud</button></div>
   <div id="morebox"></div>
 </section>
@@ -254,6 +255,11 @@ nav button[aria-selected=true]{background:var(--paper);color:var(--deep);text-sh
 .bk-day{font:17px var(--disp);color:var(--deep);margin:14px 0 6px;border-bottom:1px solid var(--line);padding-bottom:3px}
 .bar{max-width:420px}
 </style>
+<section id="v-cost" hidden>
+  <h2 style="font-size:24px;color:var(--deep)">Costs</h2>
+  <p id="costline" style="margin:4px 0 12px"></p>
+  <div id="costlist"></div>
+</section>
 <section id="v-book" hidden>
   <h2 style="font-size:24px;color:var(--deep)">To book</h2>
   <p id="bkline" style="margin:4px 0 6px"></p>
@@ -367,6 +373,14 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:ce
 .ph figcaption{position:absolute;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:10.5px;padding:2px 7px;border-radius:8px 0 0 0;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero .ph{margin:-14px -14px 12px;border-radius:12px 12px 0 0}.hero .ph img{height:150px}
 .card .ph{margin:8px 0}.live{grid-template-columns:minmax(0,1fr)}
+.sp .tot{font-size:14px;color:var(--ink)}.sp .tot b{font:22px var(--disp);font-weight:400;color:var(--deep)}
+.introbtn2{display:inline-block;border:0;background:none;color:var(--link);text-decoration:underline;padding:8px 0 0;font-size:12.5px}
+.crow{border:1px solid var(--line);border-radius:10px;background:var(--card1);margin-bottom:8px;overflow:hidden}
+.chead{display:grid;grid-template-columns:58px minmax(0,1fr) 74px;gap:10px;align-items:center;width:100%;border:0;background:none;padding:12px;text-align:left;min-height:46px}
+.chead .cd{font:15px var(--disp);color:var(--deep)}.chead b{text-align:right;font:16px var(--disp);font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
+.ctrack{height:12px;border-radius:6px;background:var(--tint);overflow:hidden}.ctrack i{display:block;height:100%;border-radius:6px}
+.crow ul{display:none;margin:0;padding:0 12px 10px;list-style:none;font-size:12.5px}.crow.open ul{display:block}.crow li{display:flex;justify-content:space-between;gap:8px;border-top:1px dotted var(--line);padding:4px 0}
+#costlist .cap{font-size:12px;color:var(--mute)}
 </style>
 <div class="bnav" role="navigation" aria-label="Sections">
   <button type="button" data-view="today" aria-selected="true"><i>★</i>Today</button>
@@ -462,9 +476,9 @@ function drawToday(){var box=$('today');if(!D)return;box.textContent='';var now=
   d.rows.forEach(function(r,ri){if(r.leg||!r.n)return;var li=el('li',(r.skip?'skip ':'')+(f&&f.r===r?'nxt ':'')+(mins(r.t)!=null&&T0+di*864e5+mins(r.t)*6e4<now&&!(f&&f.r===r)?'past':''));
     li.appendChild(el('b',null,r.t||'+'));var gs=el('span','gl');if(r.c&&CAT[r.c]&&r.map)gs.innerHTML=ico(r.c,15);if(r.map)gs.style.background=catOf(r.c).c;li.appendChild(gs);li.appendChild(el('span',null,r.n));li.onclick=function(){goStop({di:di,ri:ri})};ul.appendChild(li)});
   box.appendChild(ul)}
-function setView(v){S.view=v;['today','plan','trip','guide','book','passport','more'].forEach(function(x){$('v-'+x).hidden=x!==v});window.scrollTo(0,0);if(v==='today')drawToday();if(v==='plan'&&DAYMAP){DAYMAP.resize();DAYMAP.fit(FITPTS)}
-  var hi=v==='book'||v==='passport'?'more':v;document.querySelectorAll('nav [data-view]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.view===v)});document.querySelectorAll('.bnav [data-view]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.view===hi)});
-  if(v==='trip')drawTrip();if(v==='guide')drawGuide();if(v==='book')drawBook();if(v==='passport')drawPass()}
+function setView(v){S.view=v;['today','plan','trip','guide','book','passport','more','cost'].forEach(function(x){$('v-'+x).hidden=x!==v});window.scrollTo(0,0);if(v==='today')drawToday();if(v==='plan'&&DAYMAP){DAYMAP.resize();DAYMAP.fit(FITPTS)}
+  var hi=v==='book'||v==='passport'||v==='cost'?'more':v;document.querySelectorAll('nav [data-view]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.view===v)});document.querySelectorAll('.bnav [data-view]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.view===hi)});
+  if(v==='trip')drawTrip();if(v==='guide')drawGuide();if(v==='book')drawBook();if(v==='passport')drawPass();if(v==='cost')drawCost()}
 
 function drawDays(){var box=$('days');box.textContent='';var td=Math.floor((Date.now()-T0)/864e5);
   D.days.forEach(function(d,i){var b=el('button',i===td?'today':''),pp=d.t.split(' ');b.appendChild(el('small',null,pp[0]));b.appendChild(el('b',null,pp[1]));b.style.setProperty('--dc',INK[i]);b.setAttribute('aria-label',d.date);b.setAttribute('aria-pressed',i===S.day);
@@ -506,11 +520,19 @@ function drawDay(){var d=D.days[S.day],hd=$('dayhead'),ls=$('stops');hd.textCont
   $('rain').textContent=d.rain||'Nothing extra needed.';
   var bk=$('daybook');bk.textContent='';if(!d.book.length)bk.textContent='Nothing to book for this day.';
   d.book.forEach(function(b){bk.appendChild(bookRow(d.t,b))});
-  var sp2=$('spend');sp2.textContent='';var mx=Math.max.apply(0,D.days.map(function(x){return x.spend.total}));
+  var sp2=$('spend');sp2.textContent='';
   if(!d.spend.total)sp2.textContent='No tickets or fares to pay in this day\u2019s plan.';
-  else{sp2.appendChild(el('b','big','About £'+Math.round(d.spend.total)));var mt=el('div','meter'),bar=el('i','gloss');bar.style.width=(100*d.spend.total/mx)+'%';mt.appendChild(bar);sp2.appendChild(mt);
-    var ul=el('ul');d.spend.items.forEach(function(it){var li=el('li');li.appendChild(el('span',null,it[0]));li.appendChild(el('span',null,'£'+it[1].toFixed(2)));ul.appendChild(li)});sp2.appendChild(ul);
-    sp2.appendChild(el('div','cap','Full adult prices, taking the lowest where there is a range. The bar compares this day with the dearest day. Food and drink are not included.'))}}
+  else{var tl=el('div','tot');tl.appendChild(el('b',null,'About '+money(d.spend.total)));tl.appendChild(document.createTextNode(' for the day'));sp2.appendChild(tl);
+    var ul=el('ul');d.spend.items.forEach(function(it){var li=el('li');li.appendChild(el('span',null,it[0]));li.appendChild(el('span',null,money(it[1],1)));ul.appendChild(li)});sp2.appendChild(ul);
+    sp2.appendChild(el('div','cap','Full adult prices, taking the lowest where there is a range. Food and drink are not included.'))}
+  var cl=el('button','introbtn2','Costs for every day');cl.type='button';cl.onclick=function(){setView('cost');try{history.replaceState(null,'','#costs')}catch(e){}};sp2.appendChild(cl)}
+function money(v,dp){return '£'+(dp?v.toFixed(2):Math.round(v))}
+function drawCost(){var ls=$('costlist');ls.textContent='';var tot=0,mx=Math.max.apply(0,D.days.map(function(x){return x.spend.total}).concat(1));D.days.forEach(function(d){tot+=d.spend.total});
+  $('costline').textContent='About '+money(tot)+' in tickets and fares across the '+ND+' days. Food, drink and lodging are not included.';
+  D.days.forEach(function(d,di){var r=el('div','crow'),hd=el('button','chead');hd.type='button';hd.appendChild(el('span','cd',d.t));var tr=el('span','ctrack'),bar=el('i');bar.style.width=(100*d.spend.total/mx)+'%';bar.style.background=INK[di];tr.appendChild(bar);hd.appendChild(tr);hd.appendChild(el('b',null,d.spend.total?money(d.spend.total):'Nothing'));r.appendChild(hd);
+    if(d.spend.items.length){var ul=el('ul');d.spend.items.forEach(function(it){var li=el('li');li.appendChild(el('span',null,it[0]));li.appendChild(el('span',null,money(it[1],1)));ul.appendChild(li)});r.appendChild(ul);hd.onclick=function(){r.classList.toggle('open')}}
+    ls.appendChild(r)});
+  ls.appendChild(el('p','cap','Each bar is that day\u2019s total against the most expensive day. Tap a day for what makes it up. Full adult prices, taking the lowest where there is a range.'))}
 
 function moreRow(d,r,host){var w=el('div','more');
   if(r.ll){w.appendChild(link(pano(r.ll),'Street View'))}
@@ -689,7 +711,7 @@ function drawPass(){var ls=$('pplist');ls.textContent='';var all=0,done=0;
       b.onclick=function(){if(stamps[key])delete stamps[key];else stamps[key]=1;save('ldn-stamps',stamps);drawPass()};g.appendChild(b)});ls.appendChild(g)});
   $('ppline').textContent=done+' of '+all+' stops stamped.';$('ppbar').style.width=(all?100*done/all:0)+'%'}
 
-var HASH={today:'today',more:'more','trip-map':'trip',guide:'guide','to-book':'book',passport:'passport'};
+var HASH={costs:'cost',today:'today',more:'more','trip-map':'trip',guide:'guide','to-book':'book',passport:'passport'};
 function fromHash(){var h=location.hash.slice(1);if(HASH[h]){setView(HASH[h]);return}
   var i=D.days.findIndex(function(d){return d.k===h});if(i>-1){S.day=i;drawDays();drawDay();setView('plan');tick()}}
 
@@ -702,7 +724,7 @@ function start(st){if(st&&st.view)for(var k in S)if(k in st)S[k]=st[k];
     $('morebox').appendChild(document.querySelector('.keybox'));drawDays();drawDay();setView(S.view);if(location.hash)fromHash();tick()})
   .catch(function(){$('dayhead').textContent='The trip data did not load. Reload the page to try again.'})}
 
-document.querySelectorAll('[data-view]').forEach(function(b){b.onclick=function(){if(!D)return;var v=b.dataset.view;setView(v);var h=v==='plan'?D.days[S.day].k:v==='book'?'to-book':v==='trip'?'trip-map':v;try{history.replaceState(null,'','#'+h)}catch(e){}}});
+document.querySelectorAll('[data-view]').forEach(function(b){b.onclick=function(){if(!D)return;var v=b.dataset.view;setView(v);var h=v==='plan'?D.days[S.day].k:v==='book'?'to-book':v==='trip'?'trip-map':v==='cost'?'costs':v;try{history.replaceState(null,'','#'+h)}catch(e){}}});
 function fsSet(box,btn,M,on,idle){box.classList.toggle('fs',on);document.body.style.overflow=on?'hidden':'';btn.textContent=on?'Close map':idle;if(M){var c=M.center();setTimeout(function(){M.resize();if(c&&c[0])M.focusSoft(c)},80)}}
 function fsOff(){if($('routebox').classList.contains('fs'))fsSet($('routebox'),$('mapbig'),DAYMAP,false,'Full screen');if($('tripbox').classList.contains('fs'))fsSet($('tripbox'),$('tripfs'),TRIPMAP,false,'Full screen')}
 var PHONE=function(){return window.innerWidth<=800};if(PHONE())$('mapbig').textContent='Full screen';
