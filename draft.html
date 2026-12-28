@@ -620,6 +620,7 @@ nav button:focus-visible,.bnav button:focus-visible{outline:0!important;box-shad
 .stop .when{flex-wrap:wrap}.when .pill.cost{color:var(--red)!important;font:700 13.5px var(--body);margin-left:auto}.stop .pill.hrs{font-size:13px!important}.stop:not(.open) .ph{height:94px}.stop .btn,.stop .morebtn{padding:9px 13px!important}.stop .meta{flex-wrap:wrap}.stop .meta .pill.hrs{margin-right:auto}
 .days button.today::after{bottom:9px!important;width:6px;height:6px;border:0;background:#fff!important}.days button.today[aria-pressed=false]::after{background:var(--pk)!important}
 :root[data-skin=loud] .when .pill.cost{color:#ff9cc8!important}
+@media(max-width:400px){.stop:not(.open) .meta{gap:6px;flex-wrap:nowrap}.stop:not(.open) .meta .pill.hrs{white-space:normal;flex:1 1 0;min-width:0;line-height:1.25}.stop .meta .pill.hrs{font-size:12.5px!important;letter-spacing:-.01em}.stop .btn,.stop .morebtn{padding:9px 11px!important;font-size:13.5px!important}}
 /*THEME:END*/
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="worn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3.35"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
@@ -718,14 +719,15 @@ function drawToday(){var box=$('today');if(!D)return;box.textContent='';var now=
     li.appendChild(el('b',null,r.t||'+'));var gs=el('span','gl');if(r.c&&CAT[r.c]&&r.map)gs.innerHTML=art(r.c,r);if(r.map)gs.style.background=catOf(r.c).c;li.appendChild(gs);li.appendChild(el('span',null,r.n));li.onclick=function(){goStop({di:di,ri:ri})};li.tabIndex=0;li.setAttribute('role','button');li.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();li.click()}};ul.appendChild(li)});
   box.appendChild(ul)}
 function setView(v){if(document.startViewTransition&&S.view!==v&&D&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var vt=document.startViewTransition(function(){setView0(v)});[vt.ready,vt.finished].forEach(function(p){p.catch(function(){})})}else setView0(v)}
-function setView0(v){S.view=v;['today','plan','trip','guide','book','passport','more','cost'].forEach(function(x){$('v-'+x).hidden=x!==v});window.scrollTo(0,0);if(v==='today')drawToday();if(v==='plan'&&DAYMAP){DAYMAP.resize();DAYMAP.fit(FITPTS)}
+function setView0(v){S.view=v;['today','plan','trip','guide','book','passport','more','cost'].forEach(function(x){$('v-'+x).hidden=x!==v});window.scrollTo(0,0);if(v==='today')drawToday();if(v==='plan')centerDay();if(v==='plan'&&DAYMAP){DAYMAP.resize();DAYMAP.fit(FITPTS)}
   var hi=v==='book'||v==='passport'||v==='cost'?'more':v;document.querySelectorAll('nav [data-view]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.view===v)});document.querySelectorAll('.bnav [data-view]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.view===hi)});
   if(v==='trip')drawTrip();if(v==='guide')drawGuide();if(v==='book')drawBook();if(v==='passport')drawPass();if(v==='cost')drawCost()}
 
 function drawDays(){var box=$('days');box.textContent='';var td=Math.floor((Date.now()-T0)/864e5);
   D.days.forEach(function(d,i){var b=el('button',i===td?'today':''),pp=d.t.split(' ');b.appendChild(el('small',null,pp[0]));b.appendChild(el('b',null,pp[1]));b.style.setProperty('--dc',INK[i]);b.setAttribute('aria-label',d.date);b.setAttribute('aria-pressed',i===S.day);
-  b.onclick=function(){S.day=i;drawDays();drawDay();tick();try{history.pushState(null,'','#'+d.k)}catch(e){}};box.appendChild(b)})}
+  b.onclick=function(){S.day=i;drawDays();drawDay();tick();try{history.pushState(null,'','#'+d.k)}catch(e){}};box.appendChild(b)});centerDay()}
 
+function centerDay(){var bx=$('days'),b=bx.querySelector('[aria-pressed=true]');if(b)bx.scrollLeft=b.offsetLeft-(bx.clientWidth-b.offsetWidth)/2}
 function stampBtn(key,after){var st=el('button','stamp');var paint=function(){st.setAttribute('aria-pressed',!!stamps[key]);st.textContent=stamps[key]?'Visited \u2713':'Mark visited'};paint();
   st.onclick=function(){if(stamps[key])delete stamps[key];else stamps[key]=1;save('ldn-stamps',stamps);paint();if(after)after()};return st}
 
