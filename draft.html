@@ -29,7 +29,7 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 .gloss{background-image:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.18) 49%,rgba(255,255,255,0) 50%,rgba(255,255,255,.12))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="preload" as="image" href="a-toile.webp">
+<link rel="preload" as="image" href="a-wall2s.webp" media="(max-width:560px)">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script src="pics.js"></script>
 </head>
@@ -621,6 +621,35 @@ nav button:focus-visible,.bnav button:focus-visible{outline:0!important;box-shad
 .days button.today::after{bottom:9px!important;width:6px;height:6px;border:0;background:#fff!important}.days button.today[aria-pressed=false]::after{background:var(--pk)!important}
 :root[data-skin=loud] .when .pill.cost{color:#ff9cc8!important}
 @media(max-width:400px){.stop:not(.open) .meta{gap:6px;flex-wrap:nowrap}.stop:not(.open) .meta .pill.hrs{white-space:normal;flex:1 1 0;min-width:0;line-height:1.25}.stop .meta .pill.hrs{font-size:12.5px!important;letter-spacing:-.01em}.stop .btn,.stop .morebtn{padding:9px 11px!important;font-size:13.5px!important}}
+
+/* ---- Pass 5: the collage is back, behind whole sheets of torn paper. It frames each screen and never sits under or between lines of text. */
+:root{--torn:url(a-torn.png) 0 0/360px 12px repeat-x,url(a-torn2.png) 0 100%/360px 12px repeat-x,linear-gradient(#000 0 0) 0 50%/100% calc(100% - 23px) no-repeat;--paper2:#fffdfb}:root[data-skin=loud]{--paper2:#1b0c2e}
+html{background:#f7a9ca}body::before,:root[data-skin=loud] body::before{background:#f7a9ca url(a-wall2.webp) 50% 0/900px auto}body::after{display:none}:root[data-skin=loud] body::before{filter:brightness(.42) saturate(1.1)!important}
+@media(max-width:560px){body::before,:root[data-skin=loud] body::before{background:#f7a9ca url(a-wall2s.webp) 50% -14px/560px auto}}
+.top{background:none!important;filter:drop-shadow(0 3px 5px rgba(60,6,40,.45))}
+/* sheets */
+.days,.days.nostick,#stops,.gbarwrap,.grid,#v-book,#v-cost,#v-more,#v-trip,.pp,:root[data-skin] .hero,.rest,.now,.dayhead{background:var(--paper2)}
+#v-book,#v-cost,#v-more,#v-trip,.pp,#stops,#v-guide,.dayhead,:root[data-skin] .hero{border:0!important;border-radius:0!important;-webkit-mask:var(--torn)!important;mask:var(--torn)!important}
+#v-book,#v-cost,#v-more,#v-trip,#v-guide{background:var(--paper2);padding:26px 14px 28px;margin-top:6px}#v-trip .days.nostick{border:0;padding-left:0;padding-right:0}
+.dayhead{padding-top:26px!important;padding-bottom:26px!important;margin:12px 0!important}.dayhead::after{bottom:10px!important}
+/* the day is one long sheet; stops are ruled off instead of boxed */
+#stops{padding:24px 12px 26px 0;position:relative}#stops .bd{background:none;border:0;padding:6px 4px 18px!important}#stops .stop{padding:4px 0 0}#stops .stop:not(.open) .ph,#stops .ph{margin-left:0;margin-right:0;border-radius:10px;overflow:hidden}
+#stops .leg{border-top:2px dotted #f3bcd4;border-bottom:2px dotted #f3bcd4;margin:0 0 10px 0;padding-top:7px;padding-bottom:7px;align-items:center}#stops .strip{border:0;background:var(--tint);margin-right:0;margin-bottom:12px}#stops .list::before{top:40px}.list::before{z-index:0}.stn,.leg .md{z-index:1}
+.stop.cur .bd{background:none!important;color:inherit!important}.stop.cur h3 a{background:linear-gradient(transparent 58%,#ffe14d 58%)}:root[data-skin=loud] .stop.cur h3 a{color:#43102f;background:#ffe14d}
+.grid{background:none}.card{background:none;border:1px solid #f6d3e2}#v-guide .gbar{padding-top:0}.crow{background:none}
+/* anything that used to float on the pattern now has paper under it */
+.extras .box,#routebox,#tripbox{border:0;box-shadow:0 3px 10px rgba(60,6,40,.28)}.box{border-radius:10px;overflow:hidden}.top5{background:var(--paper2)}footer{background:var(--paper2);padding:12px 14px!important;width:auto;border-radius:10px;margin-top:14px}
+.days,.days.nostick{box-shadow:0 3px 10px rgba(60,6,40,.28)!important}#v-trip .days.nostick{box-shadow:none!important}.rest{border:0;border-radius:10px}
+@media(max-width:560px){.top{padding:max(16px,env(safe-area-inset-top)) 12px 14px;margin-bottom:0}#stops{padding-right:12px}.logo{width:60vw}#v-book,#v-cost,#v-more,#v-trip,#v-guide{margin-left:0;margin-right:0}
+ #v-today .hero{margin-top:26vw!important}}
+@media(min-width:561px){#v-book,#v-cost,#v-more,#v-trip,#v-guide{padding:34px 26px 36px}#stops{padding:30px 22px 30px 8px}nav[role=tablist]{box-shadow:0 3px 10px rgba(60,6,40,.35)}}
+#today,#guide,#passport,#costs{scroll-margin-top:600px}
+@media(min-width:561px){nav[role=tablist]{border:5px solid #fffdfb!important}}
+@media(max-width:560px){.bnav,:root[data-skin=loud] .bnav{border-top:4px solid #fffdfb!important}.dayhead{margin:20px 0!important}#routebox{margin-bottom:20px}.extras{margin-top:18px}}
+/* one leopard sheet everywhere, at the same spot size as in the collage behind it */
+nav[role=tablist]{background:url(a-leo3.webp) 50% 50%/900px auto!important}
+@media(max-width:560px){.bnav,:root[data-skin=loud] .bnav{background:url(a-leo3.webp) 50% 50%/560px auto!important}}
+.pp h2,.pp .bk-day,#ppline{color:var(--ink)!important}
 /*THEME:END*/
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="worn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3.35"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
