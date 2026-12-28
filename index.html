@@ -250,7 +250,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:ce
   <b>Map settings.</b> <span id="keystat"></span><br>
   <label for="gkey">Google Maps key (Maps JavaScript API):</label><br>
   <input id="gkey" type="password" autocomplete="off" placeholder="Paste the key here"> <button id="keysave" type="button">Save and reload</button> <button id="keydel" type="button" style="background:#dcebf6;border-color:#a9c7de;color:#0f4c8a">Remove key</button>
-  <div style="margin-top:4px;color:var(--mute)">The key stays in this browser and is never sent anywhere except Google. Without a key the map uses OpenStreetMap.</div>
+  <div style="margin-top:4px;color:var(--mute)">The key stays in this browser and is never sent anywhere except Google. Without a key the map uses OpenStreetMap. A key placed in the site’s key.js file works on every device without pasting.</div>
   <h5>Move stamps, ticks and edits to another device</h5>
   <button id="syncout" type="button">Copy a code from this device</button> <button id="syncin" type="button">Load the code pasted below</button> <span id="syncstat"></span>
   <textarea id="synctext" aria-label="Transfer code" placeholder="The code appears here, or paste one from the other device"></textarea>
@@ -258,6 +258,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:ce
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="key.js" onerror="void 0"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},D=null,FLAT=[];
@@ -542,7 +543,7 @@ addEventListener('hashchange',function(){if(D)fromHash()});
 tick();setInterval(tick,30000);
 function boot(){var src=GM?'Map data © Google.':'Map © OpenStreetMap contributors. Lines: Powered by TfL Open Data.';document.querySelectorAll('.mapsrc').forEach(function(e){e.textContent=src+' Routes: TfL journey planner.'});
   fetch('routes.json').then(function(r){return r.json()}).catch(function(){return {}}).then(function(j){RT=j;start({})})}
-var KEY=load('ldn-gkey').k||'',booted=false;function once(){if(!booted){booted=true;boot()}}
+var KEY=load('ldn-gkey').k||window.LDN_KEY||'',booted=false;if(window.LDN_KEY&&!load('ldn-gkey').k){var kb=$('gkey');kb.placeholder='A key is built into the site';}function once(){if(!booted){booted=true;boot()}}
 if(KEY){$('keystat').textContent='Loading Google Maps.';window.gm_authFailure=function(){$('keystat').textContent='Google rejected the saved key, so the map is using OpenStreetMap. Check that the Maps JavaScript API is enabled and that the key allows this site.';GM=false;DAYMAP=null;TRIPMAP=null;$('map').textContent='';$('tripmap').textContent='';if(D){drawDay();if(S.view==='trip')drawTrip()}};
   window.__gm=function(){GM=true;$('keystat').textContent='Using Google Maps.';once()};var sc=document.createElement('script');sc.src='https://maps.googleapis.com/maps/api/js?'+(KEY==='nokey'?'':'key='+encodeURIComponent(KEY)+'&')+'v=weekly&callback=__gm';sc.async=true;sc.onerror=function(){$('keystat').textContent='Google Maps did not load, so the map is using OpenStreetMap.';once()};document.head.appendChild(sc);setTimeout(once,6000)}
 else{$('keystat').textContent='No Google key saved, so the map is using OpenStreetMap.';once()}
