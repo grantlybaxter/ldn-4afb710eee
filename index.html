@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="London trip">
+<meta name="theme-color" content="#2c8ad8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>London trip</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -129,6 +135,15 @@ nav button[aria-selected=true]{background:var(--paper);color:var(--deep);text-sh
 .leaflet-container{font:12px var(--body)}.leaflet-popup-content{margin:8px 10px}.iw{color:#23323f;font:12px var(--body);max-width:220px}.iw b{font-family:var(--disp);font-weight:400;font-size:14px;display:block}.iw a{display:inline-block;margin:3px 8px 0 0}
 :root[data-skin=loud] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(1.5)}
 .dir{margin-left:8px;font-weight:700}
+.pin.md{width:20px;height:20px;font-size:11px;line-height:17px;border-width:1.5px}
+.more{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:11.5px}.more a,.more button{color:var(--link);background:none;border:0;padding:0;text-decoration:underline;font:inherit;font-size:11.5px}
+.stop.skip{opacity:.5}.stop.skip h3 a{text-decoration:line-through}
+.live{margin-top:8px;border:1px solid var(--line);border-radius:8px;background:var(--tint);padding:8px;font-size:11.5px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px}.live img{width:96px;height:72px;object-fit:cover;border-radius:6px}.live .cr{color:var(--mute);font-size:10px}.live b{color:var(--deep)}
+.tedit{display:inline-flex;gap:4px;align-items:center}.tedit input{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:1px 4px;background:#fff;color:#23323f}
+.legend{display:flex;flex-wrap:wrap;gap:4px 10px;padding:6px 11px 0;font-size:11px;color:var(--mute)}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.nearlist{margin:8px 0 0;padding:0;list-style:none}.nearlist li{border-top:1px dotted var(--line);padding:5px 0;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.nearlist b{font-weight:400;font-family:var(--disp);font-size:14px;color:var(--deep)}.nearlist span{color:var(--mute);font-size:11.5px}
+.keybox textarea{font:11px monospace;width:100%;height:54px;border:1px solid var(--line);border-radius:8px;margin-top:4px;background:#fff;color:#23323f}.keybox h5{margin:12px 0 2px;font:15px var(--disp);font-weight:400;color:var(--deep)}
+@media(max-width:800px){#routebox{position:sticky;top:44px;z-index:4;margin-bottom:8px;box-shadow:0 3px 8px rgba(0,0,0,.2)}#routebox .mapbox{height:34vh}#routebox .in{display:none}.cols.big #routebox .mapbox{height:62vh}.days{padding:4px 2px 6px}}
 .tbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}.tbar button{border:1px solid var(--line);border-radius:14px;padding:4px 10px;background-color:var(--chip);color:var(--deep);font-size:12px}.tbar button[aria-pressed=true]{color:#fff}.tbar label{font-size:12px;margin-left:auto}
 .keybox{border:1px solid var(--line);border-radius:10px;background:var(--tint);padding:10px 12px;margin-top:14px;font-size:12px}.keybox input{font:inherit;border:1px solid var(--line);border-radius:10px;padding:5px 9px;width:min(100%,340px);background:#fff;color:#23323f}.keybox button{border:1px solid var(--limeb);border-radius:12px;padding:4px 12px;background-color:var(--lime);color:var(--btnink);font-weight:700}
 .meter{height:18px;border:1px solid var(--limeb);border-radius:9px;background:var(--tint);overflow:hidden}.meter i{display:block;height:100%;background-color:var(--lime);width:0}
@@ -138,7 +153,7 @@ nav button[aria-selected=true]{background:var(--paper);color:var(--deep);text-sh
   <div class="days" id="days" role="group" aria-label="Choose a day"></div>
   <div class="cols">
     <div class="dayhead" id="dayhead"></div>
-    <div class="box" id="routebox"><h4 class="gloss">Route map <button id="maploc" type="button">Find me</button><button id="maptr" type="button" aria-pressed="true">Transit on</button><button id="mapbig" type="button">Bigger</button></h4><div id="map" class="mapbox" role="application" aria-label="Zoomable map of the day's stops and routes"></div><div class="in" style="font-size:11px;color:var(--mute);padding:6px 11px"><span id="routenote"></span> Dotted red is a walk along the streets, solid red a bus, solid black a train. Tap a route or a pin for details. <span class="mapsrc"></span></div></div>
+    <div class="box" id="routebox"><h4 class="gloss">Route map <button id="maploc" type="button" aria-pressed="false">Find me</button><button id="maptr" type="button" aria-pressed="true">Transit on</button><button id="mapbig" type="button">Bigger</button></h4><div id="map" class="mapbox" role="application" aria-label="Zoomable map of the day's stops and routes"></div><div class="legend" id="legend"></div><div class="in" style="font-size:11px;color:var(--mute);padding:6px 11px"><span id="routenote"></span> Dotted red is a walk along the streets, solid red a bus, solid black a train. Tap a route or a pin for details. <span class="mapsrc"></span></div></div>
     <div class="list" id="stops"></div>
     <aside id="extras">
       <div class="box sp"><h4 class="gloss">Tickets and fares</h4><div class="in" id="spend"></div></div>
@@ -172,8 +187,10 @@ nav button[aria-selected=true]{background:var(--paper);color:var(--deep);text-sh
 </style>
 <section id="v-trip" hidden>
   <div class="tbar" id="tbar" role="group" aria-label="Days shown"></div>
+  <div class="tbar" id="cbar" role="group" aria-label="Other places from the guide"></div>
   <div class="box" style="margin-bottom:6px"><div id="tripmap" class="mapbox" role="application" aria-label="Map of every stop on the trip"></div></div>
-  <p style="font-size:11px;color:var(--mute);margin:0">Pins are coloured by day and numbered in visiting order. Grey dots are other places from the guide. <span class="mapsrc"></span></p>
+  <p style="font-size:11px;color:var(--mute);margin:0">Numbered pins are the plan. Pins with a symbol are other places from the guide; switch a type on above. <span class="mapsrc"></span></p>
+  <div id="nearbox"></div>
 </section>
 
 <section id="v-guide" hidden>
@@ -234,6 +251,9 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:ce
   <label for="gkey">Google Maps key (Maps JavaScript API):</label><br>
   <input id="gkey" type="password" autocomplete="off" placeholder="Paste the key here"> <button id="keysave" type="button">Save and reload</button> <button id="keydel" type="button" style="background:#dcebf6;border-color:#a9c7de;color:#0f4c8a">Remove key</button>
   <div style="margin-top:4px;color:var(--mute)">The key stays in this browser and is never sent anywhere except Google. Without a key the map uses OpenStreetMap.</div>
+  <h5>Move stamps, ticks and edits to another device</h5>
+  <button id="syncout" type="button">Copy a code from this device</button> <button id="syncin" type="button">Load the code pasted below</button> <span id="syncstat"></span>
+  <textarea id="synctext" aria-label="Transfer code" placeholder="The code appears here, or paste one from the other device"></textarea>
 </div>
 </div>
 
@@ -245,9 +265,16 @@ var DAYN=['Tue 29','Wed 30','Thu 31','Fri 1','Sat 2','Sun 3','Mon 4','Tue 5'],T0
 var CATS={all:'Everything',caf:'Cafes',eat:'Restaurants',mus:'Museums',nit:'Nightlife',shp:'Shops',pho:'Photo spots'};
 var INK=['#444b9c','#1f5fa8','#8a2a1c','#2c6b2f','#6a3d9a','#b35a00','#0f6b6b','#a31f5c'];
 var S={view:'plan',day:0,cat:'all',tag:'',q:'',on:''};
+var CAT={caf:{c:'#8a5a2b',g:'☕',n:'Cafes'},eat:{c:'#d0342c',g:'🍴',n:'Restaurants'},mus:{c:'#6a3d9a',g:'🏛',n:'Museums'},nit:{c:'#1b1b3a',g:'🍸',n:'Nightlife'},shp:{c:'#0f8a5f',g:'🛍',n:'Shops'},pho:{c:'#e08a00',g:'📷',n:'Photo spots'},stay:{c:'#5b6770',g:'🛏',n:'Lodging'},plan:{c:'#5b6770',g:'✈',n:'Travel'}};
+function catOf(c){return CAT[c]||{c:'#1f78c8',g:'•',n:'Other'}}
+function dist(a,b){var k=Math.cos(51.5*Math.PI/180),dx=(a[1]-b[1])*111320*k,dy=(a[0]-b[0])*110540;return Math.sqrt(dx*dx+dy*dy)}
+function walkMin(m){return Math.max(1,Math.round(m*1.3/80))}
+function fromHere(ll){return 'https://www.google.com/maps/dir/?api=1&destination='+ll[0]+','+ll[1]+'&travelmode=transit'}
+function pano(ll){return 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+ll[0]+','+ll[1]}
 function load(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var stamps=load('ldn-stamps'),booked=load('ldn-booked');
+var stamps=load('ldn-stamps'),booked=load('ldn-booked'),EDIT=load('ldn-edit'),PL=load('ldn-places');
+function ekey(d,r){return d.k+'|'+r.n+'|'+r.t0}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
 function link(href,text,cls){var a=el('a',cls,text);a.href=href;a.target='_blank';a.rel='noopener';return a}
 function mins(t){var m=/^(\d+):(\d\d)$/.exec(t||'');return m?+m[1]*60+ +m[2]:null}
@@ -276,7 +303,8 @@ function tick(){var t=Date.UTC(2026,11,29,9,15)-Date.now();
   var legtxt='';
   if(st.nxt){var mn=Math.round((st.nxt.at-st.now)/6e4);legtxt=(mn>=90?'in about '+Math.round(mn/60)+' hours':'in '+mn+' min');
     if(st.cur&&st.cur.di===st.nxt.di){var rows=D.days[st.cur.di].rows;for(var j=st.cur.ri+1;j<st.nxt.ri;j++)if(rows[j].leg){legtxt+=' · '+rows[j].leg+(rows[j].fare?' · '+rows[j].fare:'');break}}}
-  box.appendChild(part('Now',st.cur,st.cur&&st.cur.r.hrs?'Open today '+st.cur.r.hrs:''));box.appendChild(part('Next',st.nxt,legtxt));
+  box.appendChild(part('Now',st.cur,st.cur&&st.cur.r.hrs?'Open today '+st.cur.r.hrs:''));var nx=part('Next',st.nxt,legtxt);box.appendChild(nx);
+  if(st.nxt&&st.nxt.r.ll){var mm=nx.querySelector('.meta')||nx;if(ME){var dm=dist(ME,st.nxt.r.ll);nx.insertBefore(el('div','sub','From here: about '+walkMin(dm)+' min on foot ('+(dm<1000?Math.round(dm/10)*10+' m':(dm/1000).toFixed(1)+' km')+', estimated from the straight-line distance)'),mm===nx?null:mm)}mm.appendChild(link(fromHere(st.nxt.r.ll),'Route from here','btn b2 gloss'))}
   var lt=new Date(st.now);box.appendChild(el('div','lt','London time '+('0'+lt.getUTCHours()).slice(-2)+':'+('0'+lt.getUTCMinutes()).slice(-2)+', '+DAYN[Math.min(ND-1,Math.floor((st.now-T0)/864e5))]));
   if(st.cur&&st.cur.di===S.day){var e=$('s'+st.cur.ri);if(e)e.classList.add('cur')}}
 
@@ -305,10 +333,10 @@ function drawDay(){var d=D.days[S.day],hd=$('dayhead'),ls=$('stops');hd.textCont
         i++}
       sp.setAttribute('data-has',ids.join(' '));sp.appendChild(row);if(notes.length)sp.appendChild(el('div','nt',notes.join(' ')));ls.appendChild(sp);continue}
     if(r.leg){var l=el('div','leg',r.leg);if(r.fare){l.appendChild(document.createTextNode('  '));l.appendChild(el('b',null,r.fare))}var pa=R[i-1],nb=R[i+1];if(pa&&nb&&pa.ll&&nb.ll)l.appendChild(link(gdir(pa.ll,nb.ll,/^\d+ min walk/.test(r.leg)),'Directions','dir'));ls.appendChild(l);i++;continue}
-    n++;var s=el('div','stop'),dg=el('div','digg gloss');s.id='s'+i;
+    n++;var s=el('div','stop'+(r.skip?' skip':'')),dg=el('div','digg gloss');s.id='s'+i;
     dg.appendChild(el('b',null,r.t||'+'));dg.appendChild(el('span',null,r.t?'stop '+n:'optional'));
     s.appendChild(dg);var b=el('div'),h=el('h3');h.appendChild(link(r.map,r.n));
-    if(r.tt)h.appendChild(el('span','new','TIKTOK PICK'));b.appendChild(h);
+    if(r.tt)h.appendChild(el('span','new','TIKTOK PICK'));if(r.skip)h.appendChild(el('span','new','SKIPPED'));b.appendChild(h);
     if(r.w)b.appendChild(el('p',null,r.w));if(r.d)b.appendChild(el('p','see',r.d));if(r.plan)b.appendChild(el('p','plan',r.plan));
     var m=el('div','meta');
     if(r.hrs)m.appendChild(el('span','pill hrs','Open today '+r.hrs));
@@ -316,8 +344,9 @@ function drawDay(){var d=D.days[S.day],hd=$('dayhead'),ls=$('stops');hd.textCont
     if(r.alt)m.appendChild(el('span','pill alt','Backup: '+r.alt));
     m.appendChild(link(r.map,'Map','btn gloss'));if(r.site)m.appendChild(link(r.site,'Site','btn b2 gloss'));
     m.appendChild(stampBtn(skey(d,r)));
-    b.appendChild(m);s.appendChild(b);ls.appendChild(s);
-    if(r.ll)pts.push({n:n,name:r.n,ll:r.ll,ri:i,map:r.map});i++}
+    b.appendChild(m);b.appendChild(moreRow(d,r,b));s.appendChild(b);ls.appendChild(s);
+    (function(r){s.addEventListener('click',function(e){if(e.target.closest('a,button,input,label'))return;if(DAYMAP&&r.ll)DAYMAP.focus(r.ll)})})(r);
+    if(r.ll&&!r.skip)pts.push({n:n,name:r.n,ll:r.ll,ri:i,map:r.map,c:r.c});i++}
   drawRoute(pts);
   $('rain').textContent=d.rain||'Nothing extra needed.';
   var bk=$('daybook');bk.textContent='';if(!d.book.length)bk.textContent='Nothing to book for this day.';
@@ -328,12 +357,39 @@ function drawDay(){var d=D.days[S.day],hd=$('dayhead'),ls=$('stops');hd.textCont
     var ul=el('ul');d.spend.items.forEach(function(it){var li=el('li');li.appendChild(el('span',null,it[0]));li.appendChild(el('span',null,'£'+it[1].toFixed(2)));ul.appendChild(li)});sp2.appendChild(ul);
     sp2.appendChild(el('div','cap','Full adult prices, taking the lowest where there is a range. The bar compares this day with the dearest day. Food and drink are not included.'))}}
 
+function moreRow(d,r,host){var w=el('div','more');
+  if(r.ll){w.appendChild(link(fromHere(r.ll),'Route from here'));w.appendChild(link(pano(r.ll),'Street View'))}
+  if(r.ll){var lb=el('button',null,'Live info');lb.type='button';lb.onclick=function(){liveInfo(r,host,S.day,lb)};w.appendChild(lb)}
+  var sk=el('button',null,r.skip?'Unskip':'Skip');sk.type='button';sk.onclick=function(){var k=ekey(d,r),e=EDIT[k]||{};if(e.skip)delete e.skip;else e.skip=1;setEdit(k,e)};w.appendChild(sk);
+  if(r.t0){var tb=el('button',null,'Change time');tb.type='button';tb.onclick=function(){var f=el('span','tedit'),inp=el('input'),ok=el('button',null,'Save'),rs=el('button',null,'Reset');inp.type='time';inp.value=('0'+r.t).slice(-5);inp.setAttribute('aria-label','New time for '+r.n);ok.type=rs.type='button';
+      ok.onclick=function(){if(!inp.value)return;var k=ekey(d,r),e=EDIT[k]||{};e.t=inp.value.replace(/^0/,'');setEdit(k,e)};rs.onclick=function(){var k=ekey(d,r),e=EDIT[k]||{};delete e.t;setEdit(k,e)};
+      f.appendChild(inp);f.appendChild(ok);f.appendChild(rs);tb.replaceWith(f);inp.focus()};w.appendChild(tb)}
+  return w}
+function setEdit(k,e){if(Object.keys(e).length)EDIT[k]=e;else delete EDIT[k];save('ldn-edit',EDIT);applyEdits();drawDay();tick()}
+function applyEdits(){FLAT=[];D.days.forEach(function(d,di){d.rows.forEach(function(r,ri){if(r.leg)return;if(r.t0===undefined)r.t0=r.t;var e=EDIT[ekey(d,r)]||{};r.t=e.t||r.t0;r.skip=!!e.skip;var m=mins(r.t);if(m!=null&&!r.skip)FLAT.push({di:di,ri:ri,r:r,at:T0+di*864e5+m*6e4})})});FLAT.sort(function(a,b){return a.at-b.at})}
+var WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function showLive(r,host,di,v){var old=host.querySelector('.live');if(old)old.remove();var bx=el('div','live');
+  if(v.photo){var im=el('img');im.src=v.photo;im.alt='Photo of '+r.n;im.loading='lazy';bx.appendChild(im)}else bx.appendChild(el('span'));
+  var t=el('div'),wd=new Date(T0+di*864e5).getUTCDay(),line=(v.hours||[])[(wd+6)%7];
+  if(v.status&&v.status!=='OPERATIONAL')t.appendChild(el('div',null,'Google marks this place as '+v.status.toLowerCase().replace(/_/g,' ')+'.'));
+  if(v.rating){var rb=el('div');rb.appendChild(el('b',null,v.rating.toFixed(1)+' ★'));rb.appendChild(document.createTextNode(' from '+(v.n||0).toLocaleString()+' Google reviews'));t.appendChild(rb)}
+  t.appendChild(el('div',null,line?'Google\u2019s usual hours, '+line:'Google lists no hours.'));
+  if(line)t.appendChild(el('div','cr','These are ordinary weekly hours, so holiday changes may not show.'));
+  if(v.addr)t.appendChild(el('div','cr',v.addr));if(v.credit)t.appendChild(el('div','cr','Photo: '+v.credit));
+  bx.appendChild(t);host.appendChild(bx)}
+function liveInfo(r,host,di,btn){var c=PL[r.n];if(c&&Date.now()-c.at<12*36e5){showLive(r,host,di,c);return}
+  if(!GM||!window.google){var o=host.querySelector('.live');if(o)o.remove();var x=el('div','live');x.style.display='block';x.textContent='Live info needs the Google map. Save a Google Maps key under Map settings first.';host.appendChild(x);return}
+  if(btn)btn.textContent='Loading';
+  google.maps.importLibrary('places').then(function(lib){return lib.Place.searchByText({textQuery:r.n.split(' (')[0]+', London',fields:['displayName','regularOpeningHours','businessStatus','rating','userRatingCount','photos','formattedAddress'],locationBias:{lat:r.ll[0],lng:r.ll[1]},maxResultCount:1})})
+  .then(function(res){var p=res.places&&res.places[0];if(!p)throw new Error('none');var ph=p.photos&&p.photos[0],v={at:Date.now(),status:p.businessStatus||'',rating:p.rating||0,n:p.userRatingCount||0,addr:p.formattedAddress||'',hours:p.regularOpeningHours?p.regularOpeningHours.weekdayDescriptions:null,photo:ph?ph.getURI({maxHeight:240,maxWidth:320}):'',credit:ph&&ph.authorAttributions&&ph.authorAttributions[0]?ph.authorAttributions[0].displayName:''};
+    PL[r.n]=v;save('ldn-places',PL);showLive(r,host,di,v);if(btn)btn.textContent='Live info'})
+  .catch(function(){if(btn)btn.textContent='Live info';var o=host.querySelector('.live');if(o)o.remove();var x=el('div','live');x.style.display='block';x.textContent='Google returned nothing for this place.';host.appendChild(x)})}
 function bookRow(day,b){var id=day+'|'+b.n,lab=el('label','chk'),cb=el('input');cb.type='checkbox';cb.checked=!!booked[id];
   var tx=el('span');var paint=function(){tx.textContent='';tx.appendChild(el(cb.checked?'s':'b',null,b.n));tx.appendChild(document.createTextNode(' '+b.w+' '));if(b.u)tx.appendChild(link(b.u,'Book'))};paint();
   cb.onchange=function(){if(cb.checked)booked[id]=1;else delete booked[id];save('ldn-booked',booked);paint();if(S.view==='book')bookBar()};
   lab.appendChild(cb);lab.appendChild(tx);return lab}
 
-var GM=false,DAYMAP=null,TRIPMAP=null,RT=null,TRON=true,ME=null,TOFF={},OTHERS=false;
+var GM=false,DAYMAP=null,TRIPMAP=null,RT=null,TRON=true,ME=null,MEACC=0,WATCH=null,TOFF={},TMODE='day',TCAT={},NEAR=null;
 var DARK=[{elementType:'geometry',stylers:[{color:'#1d1028'}]},{elementType:'labels.text.fill',stylers:[{color:'#e6c8f2'}]},{elementType:'labels.text.stroke',stylers:[{color:'#1d1028'}]},{featureType:'road',elementType:'geometry',stylers:[{color:'#3a2148'}]},{featureType:'water',elementType:'geometry',stylers:[{color:'#0b2a6b'}]},{featureType:'transit.line',elementType:'geometry',stylers:[{color:'#ff00a8'}]},{featureType:'poi',elementType:'geometry',stylers:[{color:'#26143a'}]}];
 function isLoud(){return document.documentElement.getAttribute('data-skin')==='loud'}
 function iw(title,sub,links){var d=el('div','iw');d.appendChild(el('b',null,title));if(sub)d.appendChild(el('span',null,sub));if(sub&&links.length)d.appendChild(el('br'));
@@ -343,15 +399,16 @@ function GMap(elm){var g=google.maps,self=this;this.items=[];this.map=new g.Map(
   this.tl=new g.TransitLayer();this.tl.setMap(this.map);this.info=new g.InfoWindow();}
 if(true){GMap.prototype={
   clear:function(){this.items.forEach(function(x){x.setMap(null)});this.items=[];this.info.close()},
-  pin:function(ll,o){var g=google.maps,self=this,m=new g.Marker({position:{lat:ll[0],lng:ll[1]},map:this.map,title:o.title,zIndex:o.small?1:100,label:o.small?null:{text:String(o.label),color:'#fff',fontSize:'11px',fontWeight:'700'},icon:{path:g.SymbolPath.CIRCLE,scale:o.small?4.5:11,fillColor:o.color,fillOpacity:1,strokeColor:'#fff',strokeWeight:o.small?1:2}});
+  pin:function(ll,o){var g=google.maps,self=this,m=new g.Marker({position:{lat:ll[0],lng:ll[1]},map:this.map,title:o.title,zIndex:o.md?50:100,label:{text:String(o.label),color:'#fff',fontSize:o.md?'12px':'11px',fontWeight:'700'},icon:{path:g.SymbolPath.CIRCLE,scale:o.md?10:11,fillColor:o.color,fillOpacity:1,strokeColor:'#fff',strokeWeight:o.md?1.5:2}});
     if(o.pop)m.addListener('click',function(){self.info.setContent(o.pop());self.info.open({map:self.map,anchor:m})});this.items.push(m)},
   line:function(p,kind,pop){var g=google.maps,self=this,path=p.map(function(q){return{lat:q[0],lng:q[1]}}),col=kind==='train'?'#111':'#e4002b',l;
     if(kind==='walk'||kind==='direct')l=new g.Polyline({path:path,map:this.map,strokeOpacity:0,zIndex:5,icons:[{icon:{path:g.SymbolPath.CIRCLE,fillColor:col,fillOpacity:1,strokeOpacity:0,scale:kind==='walk'?2.6:1.6},offset:'0',repeat:kind==='walk'?'9px':'14px'}]});
     else{this.items.push(new g.Polyline({path:path,map:this.map,strokeColor:'#fff',strokeWeight:9,strokeOpacity:.95,zIndex:3,clickable:false}));l=new g.Polyline({path:path,map:this.map,strokeColor:col,strokeWeight:5,strokeOpacity:1,zIndex:4})}
     if(pop)l.addListener('click',function(e){self.info.setContent(pop());self.info.setPosition(e.latLng);self.info.open({map:self.map})});this.items.push(l)},
   fit:function(lls){if(!lls.length)return;var g=google.maps,b=new g.LatLngBounds(),m=this.map;lls.forEach(function(q){b.extend({lat:q[0],lng:q[1]})});m.fitBounds(b,36);g.event.addListenerOnce(m,'idle',function(){if(m.getZoom()>16)m.setZoom(16)})},
-  me:function(ll,acc){var g=google.maps;if(this.meM){this.meM.setMap(null);this.meC.setMap(null)}this.meM=new g.Marker({position:{lat:ll[0],lng:ll[1]},map:this.map,zIndex:999,title:'Current position',icon:{path:g.SymbolPath.CIRCLE,scale:7,fillColor:'#1a73e8',fillOpacity:1,strokeColor:'#fff',strokeWeight:3}});
-    this.meC=new g.Circle({center:{lat:ll[0],lng:ll[1]},radius:acc||30,map:this.map,strokeOpacity:0,fillColor:'#1a73e8',fillOpacity:.15,clickable:false});this.map.panTo({lat:ll[0],lng:ll[1]});if(this.map.getZoom()<15)this.map.setZoom(15)},
+  focus:function(ll){this.map.panTo({lat:ll[0],lng:ll[1]});if(this.map.getZoom()<16)this.map.setZoom(16)},center:function(){var c=this.map.getCenter();return[c.lat(),c.lng()]},
+  me:function(ll,acc,pan){var g=google.maps;if(this.meM){this.meM.setMap(null);this.meC.setMap(null)}this.meM=new g.Marker({position:{lat:ll[0],lng:ll[1]},map:this.map,zIndex:999,title:'Current position',icon:{path:g.SymbolPath.CIRCLE,scale:7,fillColor:'#1a73e8',fillOpacity:1,strokeColor:'#fff',strokeWeight:3}});
+    this.meC=new g.Circle({center:{lat:ll[0],lng:ll[1]},radius:acc||30,map:this.map,strokeOpacity:0,fillColor:'#1a73e8',fillOpacity:.15,clickable:false});if(pan){this.map.panTo({lat:ll[0],lng:ll[1]});if(this.map.getZoom()<15)this.map.setZoom(15)}},
   transit:function(on){this.tl.setMap(on?this.map:null)},dark:function(on){this.map.setOptions({styles:on?DARK:null})},resize:function(){}}}
 function LMap(elm){var Lf=window.L,self=this;this.map=Lf.map(elm,{minZoom:10,maxZoom:19,zoomSnap:.5,attributionControl:false}).setView([51.512,-.12],13);
   Lf.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(this.map);this.tr=Lf.layerGroup().addTo(this.map);this.g=Lf.layerGroup().addTo(this.map);
@@ -362,12 +419,13 @@ function LMap(elm){var Lf=window.L,self=this;this.map=Lf.map(elm,{minZoom:10,max
     T.stations.forEach(function(s){Lf.circleMarker(s.ll,{radius:4,color:'#1b2a36',weight:1.5,fillColor:'#fff',fillOpacity:1}).bindPopup(iw(s.n,s.l.join(', '),[])).bindTooltip(s.n,{permanent:true,direction:'right',offset:[5,0],className:'st-lbl'}).addTo(self.tr)})}).catch(function(){})}
 LMap.prototype={
   clear:function(){this.g.clearLayers()},
-  pin:function(ll,o){var Lf=window.L,m=Lf.marker(ll,{icon:Lf.divIcon({className:'',html:'<div class="pin'+(o.small?' sm':'')+'" style="background:'+o.color+'">'+(o.small?'':o.label)+'</div>',iconSize:o.small?[10,10]:[22,22],iconAnchor:o.small?[5,5]:[11,11]}),title:o.title,zIndexOffset:o.small?0:500}).addTo(this.g);if(o.pop)m.bindPopup(o.pop)},
+  pin:function(ll,o){var Lf=window.L,m=Lf.marker(ll,{icon:Lf.divIcon({className:'',html:'<div class="pin'+(o.md?' md':'')+'" style="background:'+o.color+'">'+o.label+'</div>',iconSize:o.md?[20,20]:[22,22],iconAnchor:o.md?[10,10]:[11,11]}),title:o.title,zIndexOffset:o.md?100:500}).addTo(this.g);if(o.pop)m.bindPopup(o.pop)},
   line:function(p,kind,pop){var Lf=window.L,col=kind==='train'?'#111':'#e4002b';
     if(kind==='bus'||kind==='train')Lf.polyline(p,{color:'#fff',weight:9,interactive:false}).addTo(this.g);
     var l=Lf.polyline(p,kind==='walk'?{color:col,weight:4,dashArray:'2 7',lineCap:'round'}:kind==='direct'?{color:col,weight:2,dashArray:'6 6'}:{color:col,weight:5}).addTo(this.g);if(pop)l.bindPopup(pop)},
   fit:function(lls){this.map.invalidateSize();if(lls.length)this.map.fitBounds(window.L.latLngBounds(lls).pad(.15),{maxZoom:16,animate:false})},
-  me:function(ll,acc){var Lf=window.L;if(this.meL)this.map.removeLayer(this.meL);this.meL=Lf.layerGroup([Lf.circle(ll,{radius:acc||30,stroke:false,fillColor:'#1a73e8',fillOpacity:.15}),Lf.circleMarker(ll,{radius:7,color:'#fff',weight:3,fillColor:'#1a73e8',fillOpacity:1})]).addTo(this.map);this.map.setView(ll,Math.max(15,this.map.getZoom()))},
+  focus:function(ll){this.map.setView(ll,Math.max(16,this.map.getZoom()))},center:function(){var c=this.map.getCenter();return[c.lat,c.lng]},
+  me:function(ll,acc,pan){var Lf=window.L;if(this.meL)this.map.removeLayer(this.meL);this.meL=Lf.layerGroup([Lf.circle(ll,{radius:acc||30,stroke:false,fillColor:'#1a73e8',fillOpacity:.15}),Lf.circleMarker(ll,{radius:7,color:'#fff',weight:3,fillColor:'#1a73e8',fillOpacity:1})]).addTo(this.map);if(pan)this.map.setView(ll,Math.max(15,this.map.getZoom()))},
   transit:function(on){if(on)this.tr.addTo(this.map);else this.map.removeLayer(this.tr)},dark:function(){},resize:function(){this.map.invalidateSize()}};
 function mkMap(id){try{return GM?new GMap($(id)):(window.L?new LMap($(id)):null)}catch(e){return window.L?new LMap($(id)):null}}
 function kindOf(m){return m==='walk'?'walk':m==='bus'?'bus':m==='direct'?'direct':'train'}
@@ -378,23 +436,43 @@ var FITPTS=[];
 function drawRoute(pts){if(!DAYMAP)DAYMAP=mkMap('map');var M=DAYMAP;if(!M){$('routenote').textContent='The map did not load.';return}
   M.clear();var d=D.days[S.day],u=[];pts.forEach(function(p){if(!u.some(function(q){return q.name===p.name}))u.push(p)});
   var segs=RT&&RT[d.k];if(segs&&segs.length)drawSegs(M,segs);else if(pts.length>1)M.line(pts.map(function(p){return p.ll}),'direct');
-  u.forEach(function(p){M.pin(p.ll,{label:p.n,color:'#1f78c8',title:p.name,pop:function(){return iw(p.n+'. '+p.name,'',[['Go to this stop',function(){goStop({di:S.day,ri:p.ri})}],['Google Maps',p.map]])}})});
+  u.forEach(function(p){M.pin(p.ll,{label:p.n,color:catOf(p.c).c,title:p.name,pop:function(){return iw(p.n+'. '+p.name,'',[['Go to this stop',function(){goStop({di:S.day,ri:p.ri})}],['Google Maps',p.map]])}})});
+  var lg=$('legend'),cs={};lg.textContent='';u.forEach(function(p){cs[p.c]=1});Object.keys(cs).forEach(function(c){var s=el('span'),i=el('i');i.style.background=catOf(c).c;s.appendChild(i);s.appendChild(document.createTextNode(catOf(c).n));lg.appendChild(s)});if(ME)M.me(ME,MEACC,false);
   var note='';if(d.k==='thu-31'&&RT&&RT._nye){M.pin(RT._nye.ll,{label:'★',color:'#111',title:'The Cause',pop:function(){return iw('The Cause','After midnight: '+RT._nye.text,[])}});note='The star is The Cause, for the ride after midnight. '}
   var xs=u.map(function(p){return p.ll[0]}).sort(),ys=u.map(function(p){return p.ll[1]}).sort(),ma=xs[xs.length>>1],mb=ys[ys.length>>1];
   var near=u.filter(function(p){return Math.sqrt(Math.pow((p.ll[0]-ma)*111,2)+Math.pow((p.ll[1]-mb)*69,2))<6});if(!near.length)near=u;
   var off=u.filter(function(p){return near.indexOf(p)<0});FITPTS=near.map(function(p){return p.ll});M.fit(FITPTS);
   $('routenote').textContent=note+(off.length?'Outside the first view: '+off.map(function(p){return p.n+' '+p.name}).join(', ')+'.':'')}
 function drawTrip(){if(!TRIPMAP)TRIPMAP=mkMap('tripmap');var M=TRIPMAP;if(!M)return;M.clear();var all=[],names={};
-  var bar=$('tbar');bar.textContent='';D.days.forEach(function(d,di){var b=el('button',null,d.t);b.setAttribute('aria-pressed',!TOFF[di]);b.style.backgroundColor=TOFF[di]?'':INK[di];b.onclick=function(){TOFF[di]=!TOFF[di];drawTrip()};bar.appendChild(b)});
-  var lab=el('label'),cb=el('input');cb.type='checkbox';cb.id='others';cb.checked=OTHERS;cb.onchange=function(){OTHERS=cb.checked;drawTrip()};lab.appendChild(cb);lab.appendChild(document.createTextNode(' Other places from the guide'));bar.appendChild(lab);
+  var bar=$('tbar');bar.textContent='';D.days.forEach(function(d,di){var b=el('button',null,d.t);b.setAttribute('aria-pressed',!TOFF[di]);b.style.backgroundColor=TOFF[di]?'':(TMODE==='day'?INK[di]:'#3d5a80');b.onclick=function(){TOFF[di]=!TOFF[di];drawTrip()};bar.appendChild(b)});
+  var mb=el('button',null,'Colours: by '+(TMODE==='day'?'day':'type'));mb.style.marginLeft='auto';mb.onclick=function(){TMODE=TMODE==='day'?'type':'day';drawTrip()};bar.appendChild(mb);
+  var cb=$('cbar');cb.textContent='';cb.appendChild(el('span',null,'Also show:'));['caf','eat','mus','nit','shp','pho'].forEach(function(c){var b=el('button',null,CAT[c].g+' '+CAT[c].n);b.setAttribute('aria-pressed',!!TCAT[c]);b.style.backgroundColor=TCAT[c]?CAT[c].c:'';b.onclick=function(){TCAT[c]=!TCAT[c];drawTrip();if(NEAR)nearMe(true)};cb.appendChild(b)});
+  var nb=el('button',null,'Near me');nb.style.marginLeft='auto';nb.onclick=function(){nearMe(false)};cb.appendChild(nb);
   D.days.forEach(function(d){d.rows.forEach(function(r){if(r.n)names[r.n]=1})});
-  if(OTHERS)D.guide.forEach(function(g){if(g.ll&&!names[g.n])M.pin(g.ll,{small:true,color:'#7d8a94',title:g.n,pop:function(){return iw(g.n,CATS[g.c]+(g.s?' · '+g.s:''),[['Google Maps',g.map]].concat(g.u?[['Site',g.u]]:[]))}})});
+  D.guide.forEach(function(g){if(g.ll&&!names[g.n]&&TCAT[g.c])M.pin(g.ll,{md:true,label:CAT[g.c].g,color:CAT[g.c].c,title:g.n,pop:function(){return iw(g.n,CATS[g.c]+(g.s?' · '+g.s:''),[['Route from here',fromHere(g.ll)],['Google Maps',g.map]].concat(g.u?[['Site',g.u]]:[]))}})});
   D.days.forEach(function(d,di){if(TOFF[di])return;if(RT&&RT[d.k])drawSegs(M,RT[d.k]);var n=0,seen={};
-    d.rows.forEach(function(r,ri){if(!r.map)return;n++;if(!r.ll||seen[r.n])return;seen[r.n]=1;var k=n;if(Math.abs(r.ll[1])<.25&&r.ll[1]>-.25)all.push(r.ll);
-      M.pin(r.ll,{label:k,color:INK[di],title:r.n,pop:function(){return iw(r.n,d.t+(r.t?' at '+r.t:''),[['Go to this stop',function(){goStop({di:di,ri:ri})}],['Google Maps',r.map]])}})})});
-  M.fit(all)}
-function locate(M){if(!M)return;if(!navigator.geolocation){$('routenote').textContent='This browser does not share a position.';return}
-  navigator.geolocation.getCurrentPosition(function(p){ME=[p.coords.latitude,p.coords.longitude];M.me(ME,p.coords.accuracy)},function(){$('routenote').textContent='The position could not be read. Allow location for this site and try again.'},{enableHighAccuracy:true,timeout:15000})}
+    d.rows.forEach(function(r,ri){if(!r.map)return;n++;if(!r.ll||seen[r.n]||r.skip)return;seen[r.n]=1;var k=n;if(Math.abs(r.ll[1])<.25)all.push(r.ll);
+      M.pin(r.ll,{label:k,color:TMODE==='day'?INK[di]:catOf(r.c).c,title:r.n,pop:function(){return iw(r.n,d.t+(r.t?' at '+r.t:'')+' · '+catOf(r.c).n,[['Go to this stop',function(){goStop({di:di,ri:ri})}],['Route from here',fromHere(r.ll)],['Google Maps',r.map]])}})})});
+  if(ME)M.me(ME,MEACC,false);if(!NEAR)M.fit(all)}
+function nearMe(keep){var M=TRIPMAP;if(!M)return;var box=$('nearbox');
+  function show(c,label){NEAR={ll:c};var any=Object.keys(TCAT).some(function(k){return TCAT[k]}),seen={},items=[];
+    D.days.forEach(function(d){d.rows.forEach(function(r){if(r.ll&&r.map&&!seen[r.n]){seen[r.n]=1;items.push({n:r.n,c:r.c,ll:r.ll,map:r.map,plan:d.t})}})});
+    D.guide.forEach(function(g){if(g.ll&&!seen[g.n]){seen[g.n]=1;items.push({n:g.n,c:g.c,ll:g.ll,map:g.map})}});
+    items=items.filter(function(x){x.m=dist(c,x.ll);return x.m<=900&&(!any||TCAT[x.c])}).sort(function(a,b){return a.m-b.m}).slice(0,30);
+    box.textContent='';box.appendChild(el('div','bk-day',label+': '+items.length+(any?' of the chosen types':' places')+' within about 10 minutes on foot'));
+    if(!items.length)box.appendChild(el('p',null,'Nothing from the guide is that close. Switch more types on, or move the map and tap Near me again.'));
+    var ul=el('ul','nearlist');items.forEach(function(x){var li=el('li');li.appendChild(el('b',null,catOf(x.c).g+' '+x.n));li.appendChild(el('span',null,catOf(x.c).n+' · about '+walkMin(x.m)+' min'+(x.plan?' · in the plan '+x.plan:'')));li.appendChild(link(fromHere(x.ll),'Route from here'));li.appendChild(link(x.map,'Google Maps'));ul.appendChild(li)});box.appendChild(ul);
+    if(!keep){if(!any){['caf','eat','mus','nit','shp','pho'].forEach(function(k){TCAT[k]=true})}drawTrip();M.focus(c)}}
+  if(keep&&NEAR){show(NEAR.ll,NEAR.label||'Near this point');return}
+  var fallback=function(msg){var c=M.center();NEAR={label:msg};show(c,msg);NEAR.label=msg};
+  if(!navigator.geolocation){fallback('Near the middle of the map');return}
+  navigator.geolocation.getCurrentPosition(function(p){ME=[p.coords.latitude,p.coords.longitude];MEACC=p.coords.accuracy;
+    if(dist(ME,[51.51,-.12])>60000){fallback('Current position is outside London, so near the middle of the map')}else{M.me(ME,MEACC,false);show(ME,'Near the current position');NEAR.label='Near the current position'}},function(){fallback('Position not available, so near the middle of the map')},{enableHighAccuracy:true,timeout:12000})}
+function locate(){var b=$('maploc');if(WATCH!==null){navigator.geolocation.clearWatch(WATCH);WATCH=null;b.textContent='Find me';b.setAttribute('aria-pressed',false);return}
+  if(!navigator.geolocation){$('routenote').textContent='This browser does not share a position.';return}var first=true;
+  WATCH=navigator.geolocation.watchPosition(function(p){ME=[p.coords.latitude,p.coords.longitude];MEACC=p.coords.accuracy;b.textContent='Following';b.setAttribute('aria-pressed',true);
+    var far=dist(ME,[51.51,-.12])>60000;[DAYMAP,TRIPMAP].forEach(function(M){if(M)M.me(ME,MEACC,first&&M===DAYMAP&&!far)});if(first&&far)$('routenote').textContent='The current position is outside London, so the map stays on the plan. ';first=false;tick()},
+   function(){$('routenote').textContent='The position could not be read. Allow location for this site and try again.';navigator.geolocation.clearWatch(WATCH);WATCH=null;b.textContent='Find me'},{enableHighAccuracy:true,maximumAge:10000,timeout:20000})}
 
 function drawTops(){var box=$('tops');if(box.children.length)return;
   function b5(title,rows){var c=el('div','top5');c.appendChild(el('div','burst','TOP 5'));c.appendChild(el('h3',null,title));var ol=el('ol');rows.forEach(function(r){var li=el('li',null,r[0]+' ');li.appendChild(el('span',null,r[1]));ol.appendChild(li)});c.appendChild(ol);box.appendChild(c)}
@@ -442,7 +520,7 @@ function fromHash(){var h=location.hash.slice(1);if(HASH[h]){setView(HASH[h]);re
 
 function start(st){if(st&&st.view)for(var k in S)if(k in st)S[k]=st[k];
   fetch('data.json').then(function(r){return r.json()}).then(function(j){D=j;
-    D.days.forEach(function(d,di){d.rows.forEach(function(r,ri){var m=r.leg?null:mins(r.t);if(m!=null)FLAT.push({di:di,ri:ri,r:r,at:T0+di*864e5+m*6e4})})});
+    applyEdits();
     if(!st||!st.view){var di=Math.floor((Date.now()-T0)/864e5);if(di>0&&di<ND)S.day=di}
     $('odo').textContent=D.days.reduce(function(a,d){return a+d.rows.filter(function(r){return r.map}).length},0)+' stops';
     var sel=$('openon');DAYN.forEach(function(d,i){var o=el('option',null,'Open on '+d);o.value=i;sel.appendChild(o)});sel.value=S.on;$('q').value=S.q;
@@ -452,7 +530,11 @@ function start(st){if(st&&st.view)for(var k in S)if(k in st)S[k]=st[k];
 document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){if(!D)return;var v=b.dataset.view;setView(v);var h=v==='plan'?D.days[S.day].k:v==='book'?'to-book':v==='trip'?'trip-map':v;try{history.replaceState(null,'','#'+h)}catch(e){}}});
 $('mapbig').onclick=function(){var c=document.querySelector('.cols'),b=c.classList.toggle('big');this.textContent=b?'Smaller':'Bigger';if(DAYMAP){DAYMAP.resize();DAYMAP.fit(FITPTS)}};
 $('maptr').onclick=function(){TRON=!TRON;this.textContent=TRON?'Transit on':'Transit off';this.setAttribute('aria-pressed',TRON);if(DAYMAP)DAYMAP.transit(TRON);if(TRIPMAP)TRIPMAP.transit(TRON)};
-$('maploc').onclick=function(){locate(DAYMAP)};
+$('maploc').onclick=function(){locate()};
+$('syncout').onclick=function(){var code=btoa(unescape(encodeURIComponent(JSON.stringify({s:stamps,b:booked,e:EDIT}))));$('synctext').value=code;var done=function(t){$('syncstat').textContent=t};
+  try{navigator.clipboard.writeText(code).then(function(){done('Copied. Paste it into this box on the other device.')},function(){done('Select the code below and copy it.')})}catch(e){done('Select the code below and copy it.')}};
+$('syncin').onclick=function(){try{var j=JSON.parse(decodeURIComponent(escape(atob($('synctext').value.trim()))));Object.assign(stamps,j.s||{});Object.assign(booked,j.b||{});Object.assign(EDIT,j.e||{});save('ldn-stamps',stamps);save('ldn-booked',booked);save('ldn-edit',EDIT);applyEdits();drawDay();tick();$('syncstat').textContent='Loaded and merged with what was already here.'}catch(e){$('syncstat').textContent='That code could not be read. Copy it again from the other device.'}};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 $('keysave').onclick=function(){var v=$('gkey').value.trim();if(v){save('ldn-gkey',{k:v});location.reload()}};
 $('keydel').onclick=function(){try{localStorage.removeItem('ldn-gkey')}catch(e){}location.reload()};
 $('q').oninput=function(){S.q=this.value;drawGuide()};$('openon').onchange=function(){S.on=this.value;drawGuide()};
