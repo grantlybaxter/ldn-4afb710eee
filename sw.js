@@ -1,5 +1,5 @@
 /* Network first, falling back to the last saved copy, so the plan still opens without a signal. */
-var C='ldn-v7',CORE=['./','index.html','data.json','routes.json','transit.json','manifest.json','icon-192.png'],
+var C='ldn-v8',CORE=['./','index.html','data.json','routes.json','transit.json','manifest.json','icon-192.png'],
 ART=['draft.html','pics.js','a-wall2.webp','a-wall2s.webp','a-torn.png','a-torn2.png','a-leo3.webp'].concat('ben boots box bus corgi crown heart jacket lips logo mini pillar razr shades shoe tea tube donut paint negroni book vinyl champagne wine camera disco bust vase noodles perfume cheese brush bowler tulips candle wig croissant teapot coffee suitcase plane martini cat spools umbrella handbrush ring beans boar speaker redpaint oysters feather langoustine laptop'.split(' ').map(function(n){return 'a-'+n+'.webp'}));
 self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(CORE).then(function(){return Promise.all(ART.map(function(u){return c.add(u).catch(function(){})}))})}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
