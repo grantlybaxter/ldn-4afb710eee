@@ -820,6 +820,15 @@ h1,h2,h3,.bk-day,.when b,.rest b{letter-spacing:.004em!important;line-height:1.1
 #syncbox button:nth-of-type(2){text-shadow:0 1px 0 rgba(255,255,255,.7)!important}
 @media(max-width:560px){.dayhead .date,.hero .lbl,.spk,.tl,.hl{font-size:24px!important}.hero .lbl{letter-spacing:-.01em}.dayhead h2{font-size:21px!important}.card.open .tkt>*{font-size:14.5px!important}.hero .tkt>*{font-size:15.5px!important}}
 @media(max-width:350px){.card .tkt>*{font-size:14px!important;padding:0 8px!important}.card .tkt.wide>.stub{min-width:66px}}
+
+/* ---- Pass 13: tickets as matte travel card: faded stock, one ink, small plain type, no gloss or puffy lettering */
+:root .btn.btn:nth-child(n),:root .big.big:nth-child(n),:root #tagbtn#tagbtn,:root .keybox button:nth-child(n),:root #syncbox#syncbox button:nth-child(n),:root .ma.ma>*:nth-child(n),:root .acts.acts>.stamp:nth-child(n),:root .morebtn.morebtn:nth-child(n),:root .lateb.lateb:nth-child(n),:root .stub.stub:nth-child(n){--ti:url(a-tk-wine.webp)!important;font:400 17px/1 var(--type)!important;letter-spacing:0;color:#fff3ea!important;text-shadow:none!important;padding-top:4px!important;-webkit-text-stroke:.25px currentColor}
+:root .btn.btn.b2:nth-child(n),:root .big.big.b2:nth-child(n),:root .morebtn.morebtn:nth-child(n),:root .lateb.lateb:nth-child(n),:root #syncbox#syncbox button:nth-of-type(2),:root .ma.ma>:not(.pri),:root .acts.acts>.stamp[aria-pressed=false]{--ti:url(a-tk-buff.webp)!important;color:#4a0f2c!important}
+:root .stub.stub:nth-child(n){--ti:url(a-tk-stub.webp)!important;color:#8c1c44!important;padding-left:8px!important}
+.tkt{gap:0!important}
+@media(max-width:560px){:root .card.open .tkt>*:nth-child(n){font-size:15.5px!important}}
+@media(max-width:350px){:root .card .tkt>*:nth-child(n),:root .stop .tkt>*:nth-child(n){font-size:15px!important}}
+:root .tkt.tkt>*:nth-child(n){padding-top:5px!important;padding-bottom:0!important;align-items:center}
 /*THEME:END*/
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="worn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3.35"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
