@@ -745,6 +745,47 @@ html{background:#7d6a4a!important}
 .hero .pill.hrs{background:none!important;border:0!important;padding:0!important;font-weight:700}
 .acts>.stamp{transform:none!important}.acts>.stamp:active{transform:rotate(-1deg)!important}
 @media(max-width:380px){.logo{width:52vw!important}.mini{font-size:12.5px!important;padding:8px 8px!important}}
+
+/* ---- Pass 11: controls made of the collage's own materials (see materials.py). Nothing here is a flat shape. */
+/* bunting */
+.days,.days.nostick{background:url(a-hem.webp) 0 100%/360px 22px repeat-x,linear-gradient(#fffdfb 0 0) 0 0/100% calc(100% - 21px) no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:4px 0 15px!important;gap:0;--k:.9}
+.days::before{display:none!important}
+.days button,.days button:nth-child(n),.days button[aria-pressed=true]:nth-child(n){flex:1 0 66px;width:66px;min-width:66px;height:80px;margin:0;padding:16px 0 0;background:none!important;clip-path:none;transform:none!important;overflow:visible;isolation:isolate;color:var(--ink);text-shadow:none;border-radius:0}
+.days button::before{content:"";position:absolute;z-index:-1;left:-8px;right:-8px;top:4px;height:calc(92px*var(--k));background:var(--fl) 50% 0/auto 100% no-repeat;transform-origin:50% 0}
+.days button,.days button:nth-child(4n+1){--fl:url(a-flag-gingham.webp)}.days button:nth-child(4n+2){--fl:url(a-flag-jack.webp)}.days button:nth-child(4n+3){--fl:url(a-flag-pink.webp)}.days button:nth-child(4n){--fl:url(a-flag-tartan.webp)}
+.days button[aria-pressed=true]:nth-child(n){--fl:url(a-flag-on.webp);color:#fff!important;z-index:2}
+.days button::after,.days button.today::after{content:""!important;position:absolute;inset:0 0 auto 0!important;width:auto!important;height:13px!important;margin:0!important;border:0!important;border-radius:0!important;background:url(a-tape.webp) 0 0/60px 13px repeat-x!important}
+.days button small{font:700 13px/1 var(--body)!important}.days button b{font-size:23px!important;line-height:1!important;margin-top:3px}
+.days button.today small{font-size:0!important}.days button.today small::before{content:"Today";font-size:12.5px}
+.charm{position:absolute;left:50%;bottom:-3px;height:25px;max-width:38px;object-fit:contain;transform:translateX(-50%) rotate(-7deg);filter:drop-shadow(0 1.5px 1.5px rgba(50,4,34,.45))}.days button:nth-child(even) .charm{transform:translateX(-50%) rotate(8deg)}
+@keyframes sway{0%{transform:rotate(0)}25%{transform:rotate(4deg)}55%{transform:rotate(-2.6deg)}80%{transform:rotate(1.2deg)}100%{transform:rotate(0)}}
+@media(prefers-reduced-motion:no-preference){.days button[aria-pressed=true]::before{animation:sway .9s cubic-bezier(.3,.6,.4,1)}}
+.days button:focus-visible{outline:0!important}.days button:focus-visible b{outline:2px solid currentColor;outline-offset:2px}
+.stop,.strip{scroll-margin-top:calc(112px + env(safe-area-inset-top))!important}
+@media(min-width:561px){.days,.days.nostick{--k:1.3;padding-bottom:18px!important}.days button,.days button:nth-child(n),.days button[aria-pressed=true]:nth-child(n){height:118px;padding-top:24px}.days button small{font-size:16px!important}.days button.today small::before{font-size:16px}.days button b{font-size:34px!important}.charm{height:36px;max-width:54px}.stop,.strip{scroll-margin-top:150px!important}}
+/* tickets: printed card, never a mask, so each piece can cast a shadow */
+.btn,.big,.morebtn,.lateb,#tagbtn,.stub,.keybox button,#syncbox button,.fold .fb button,.ma>*,.acts>.stamp{-webkit-mask:none!important;mask:none!important;background:none!important;position:relative;isolation:isolate;overflow:visible!important;--ti:url(a-tk-rasp.webp)}
+.btn.b2,.big.b2,.morebtn,.lateb,#syncbox button:nth-of-type(2),.ma>:not(.pri),.acts>.stamp[aria-pressed=false]{--ti:url(a-tk-blush.webp)}.stub{--ti:url(a-tk-berry.webp)}
+.btn::before,.big::before,.morebtn::before,.lateb::before,#tagbtn::before,.stub::before,.keybox button::before,#syncbox button::before,.fold .fb button::before,.ma>*::before,.acts>.stamp::before{content:""!important;position:absolute!important;inset:-6px!important;width:auto!important;height:auto!important;z-index:-1;border:0 solid #0000;border-width:26px 30px!important;border-image:var(--ti) 78 90 fill stretch!important;border-radius:0!important;background:none!important;box-shadow:none!important;opacity:1!important;transform:none;filter:none;pointer-events:none}
+.btn::after,.big::after,.morebtn::after{display:none!important}
+.tkt>*+*,.tkt>*+.morebtn,.tkt>*+.b2{background:none!important}
+.btn,.big:not(.b2),#tagbtn,.keybox button,.ma>.pri,.acts>.stamp[aria-pressed=true]{text-shadow:0 1px 1px rgba(70,0,34,.55)}.btn.b2,.morebtn,.big.b2,.lateb{text-shadow:0 1px 0 rgba(255,255,255,.7)!important}
+.tkt{gap:1px!important}.btn:active,.big:active,.morebtn:active,.lateb:active,.acts>.stamp:active{transform:translateY(2px) scale(.985)!important}
+.tkt>:last-child:active,.open .tkt>.morebtn{transform:translate(4px,1px) rotate(3deg)!important}
+.slap{position:absolute;left:-13px;top:-13px;height:29px;max-width:34px;object-fit:contain;transform:rotate(-12deg);filter:drop-shadow(0 1.5px 1.5px rgba(50,4,34,.45))}
+.stop .meta{padding-top:4px}
+/* opening hours are inked on, not a light */
+.stop .pill.hrs::before,.stop .pill.hrs.shut::before{display:none!important}
+.stop .pill.hrs{border:1.6px solid currentColor!important;border-radius:4px!important;padding:5px 7px!important;transform:rotate(-2deg);flex:0 0 auto!important;white-space:nowrap!important;filter:url(#worn)}
+/* luggage tag for lodging, sleep and wake-up notes */
+#stops .strip{background:none!important;border:0!important;border-radius:0!important;-webkit-mask:none;mask:none;position:relative;isolation:isolate;padding:17px 18px 18px 50px!important;margin:16px 4px 20px 60px!important;min-height:60px}
+#stops .strip::before{content:"";display:block!important;position:absolute;z-index:-1;inset:-9px;width:auto;height:auto;border:0 solid #0000;border-width:30px;border-image:url(a-tag.webp) 90 fill stretch;border-radius:0;background:none}
+#stops .strip::after{content:"";position:absolute;left:-23px;top:50%;margin-top:-22px;width:64px;height:44px;background:url(a-eyelet.webp) 0 0/64px 44px no-repeat}
+#stops .strip .nt{color:#5c2f3f;font-size:15px}
+:root .btn.btn:nth-child(n),:root .big.big:nth-child(n),:root .morebtn.morebtn:nth-child(n),:root .lateb.lateb:nth-child(n),:root #tagbtn#tagbtn,:root .stub.stub:nth-child(n),:root .keybox button:nth-child(n),:root #syncbox#syncbox button:nth-child(n),:root .ma.ma>*:nth-child(n),:root .acts.acts>.stamp:nth-child(n){background:none!important;background-color:transparent!important}
+.slap{height:34px;max-width:38px;left:-15px;top:-16px}
+@media(max-width:560px){.days button b{font-size:22px!important}.charm{height:27px;bottom:-4px}}
+@media(max-width:560px){.stop .meta .pill.hrs{white-space:normal!important;flex:0 1 auto!important;min-width:0;text-align:center;line-height:1.2!important;margin-right:auto}.stop .meta{gap:10px!important}.stop .meta>.tkt{flex:0 0 auto}}
 /*THEME:END*/
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="worn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3.35"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
@@ -866,9 +907,10 @@ function setView0(v){S.view=v;['today','plan','trip','guide','book','passport','
   var on=document.querySelector('.bnav [data-view='+v+']'),bn=on&&on.parentNode;if(on&&bn.scrollWidth>bn.clientWidth)bn.scrollTo({left:on.offsetLeft-(bn.clientWidth-on.offsetWidth)/2,behavior:'smooth'});if(v==='trip')drawTrip();if(v==='guide')drawGuide();if(v==='book')drawBook();if(v==='passport')drawPass();if(v==='cost')drawCost()}
 
 function drawDays(){var box=$('days');box.textContent='';var td=Math.floor((Date.now()-T0)/864e5);
-  D.days.forEach(function(d,i){var b=el('button',i===td?'today':''),pp=d.t.split(' ');b.appendChild(el('small',null,pp[0]));b.appendChild(el('b',null,pp[1]));b.style.setProperty('--dc',INK[i]);b.setAttribute('aria-label',d.date);b.setAttribute('aria-pressed',i===S.day);
+  D.days.forEach(function(d,i){var b=el('button',i===td?'today':''),pp=d.t.split(' ');b.appendChild(el('small',null,pp[0]));b.appendChild(el('b',null,pp[1]));b.style.setProperty('--dc',INK[i]);b.setAttribute('aria-label',d.date);b.setAttribute('aria-pressed',i===S.day);charm(b,d);
   b.onclick=function(){S.day=i;drawDays();drawDay();tick();try{history.pushState(null,'','#'+d.k)}catch(e){}};box.appendChild(b)});centerDay()}
 
+function charm(b,d){if(!d.ch)return;var m=el('img','charm');m.alt='';m.src='a-'+d.ch+'.webp';b.appendChild(m)}
 function centerDay(){var bx=$('days'),b=bx.querySelector('[aria-pressed=true]');if(b)bx.scrollLeft=b.offsetLeft-(bx.clientWidth-b.offsetWidth)/2}
 function stampBtn(key,after){var st=el('button','stamp');var paint=function(){st.setAttribute('aria-pressed',!!stamps[key]);st.textContent=stamps[key]?'Visited \u2713':'Mark visited'};paint();
   st.onclick=function(){if(stamps[key])delete stamps[key];else stamps[key]=1;save('ldn-stamps',stamps);paint();if(after)after()};return st}
@@ -897,7 +939,7 @@ function drawDay(){var d=D.days[S.day],hd=$('dayhead'),ls=$('stops');hd.textCont
     if(r.hrs)m.appendChild(el('span','pill hrs'+(/^Closed/.test(r.hrs)?' shut':''),hrsText(r.hrs)));
     var cc1=costChip(r.cost);if(cc1)wn.appendChild(cc1);
     if(r.alt)m.appendChild(el('span','pill alt xtra','Backup: '+r.alt));
-    var tk=el('span','tkt');if(r.ll)tk.appendChild(link(fromHere(r.ll),'Route','btn gloss'));
+    var tk=el('span','tkt');if(r.ll){var rl=link(fromHere(r.ll),'Route','btn gloss'),pl=R[i-1]&&R[i-1].leg;if(pl&&!/same (venue|place)/.test(pl)){var sl=el('img','slap');sl.alt='';sl.src='a-'+(/^\d+ min walk|on foot/.test(pl)?'boots':/\bbus\b/.test(pl)&&!/line|Tube|Metro/.test(pl)?'bus':'tube')+'.webp';rl.appendChild(sl)}tk.appendChild(rl)}
     var mb=el('button','morebtn','Details');mb.type='button';(function(s,mb,r,b){var o1=b.querySelector('.one');if(o1)o1.onclick=function(){mb.click()};mb.onclick=function(){var on=s.classList.toggle('open');mb.textContent=on?'Less':'Details';if(on)addPhoto(b,r.n,r.ll,b.querySelector('.meta'))}})(s,mb,r,b);tk.appendChild(mb);m.appendChild(tk);
     var x2=el('div','acts xtra');x2.appendChild(link(r.map,'Map'));if(r.site)x2.appendChild(link(r.site,'Website'));var mr=moreRow(d,r,b);while(mr.firstChild)x2.appendChild(mr.firstChild);x2.appendChild(stampBtn(skey(d,r)));
     b.appendChild(m);var cb1=costBlock(r.cost);if(cb1)b.appendChild(cb1);b.appendChild(x2);s.appendChild(b);ls.appendChild(s);
@@ -1087,7 +1129,7 @@ function groupPins(){var M=TRIPMAP;if(!M)return;GRP.live.forEach(function(m){M.u
 function drawTrip(){if(!TRIPMAP)TRIPMAP=mkMap('tripmap');var M=TRIPMAP;if(!M)return;M.clear();GRP.pins=[];GRP.live=[];var all=[],names={};
   var bar=$('tbar');bar.textContent='';bar.className='days nostick';
   var mkd=function(di,sm,big,col){var b=el('button');b.appendChild(el('small',null,sm));b.appendChild(el('b',null,big));b.style.setProperty('--dc',col);b.setAttribute('aria-pressed',TDAY===di);b.onclick=function(){TDAY=di;NEAR=null;$('nearbox').textContent='';drawTrip()};bar.appendChild(b)};
-  mkd(-1,'All',String(D.days.length),'#3d5a80');D.days.forEach(function(d,di){var pp=d.t.split(' ');mkd(di,pp[0],pp[1],INK[di])});
+  mkd(-1,'All',String(D.days.length),'#3d5a80');D.days.forEach(function(d,di){var pp=d.t.split(' ');mkd(di,pp[0],pp[1],INK[di]);charm(bar.lastChild,d)});
   var cb=$('cbar');cb.textContent='';cb.className='tbar tools';
   cb.appendChild(el('span','lab',TDAY<0?'Every stop. Pick a day to see its route.':'Numbered in visiting order'));
   var nb=el('button','btn gloss','Near me');nb.onclick=function(){nearMe(false)};cb.appendChild(nb);
