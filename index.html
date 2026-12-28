@@ -374,7 +374,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:ce
 .hero .ph{margin:-14px -14px 12px;border-radius:12px 12px 0 0}.hero .ph img{height:150px}
 .card .ph{margin:8px 0}.live{grid-template-columns:minmax(0,1fr)}
 .sp .tot{font-size:14px;color:var(--ink)}.sp .tot b{font:22px var(--disp);font-weight:400;color:var(--deep)}
-.introbtn2{display:inline-block;border:0;background:none;color:var(--link);text-decoration:underline;padding:8px 0 0;font-size:12.5px}
+.introbtn2{display:block;border:0;background:none;color:var(--link);text-decoration:underline;padding:8px 0 0;font-size:12.5px}
 .crow{border:1px solid var(--line);border-radius:10px;background:var(--card1);margin-bottom:8px;overflow:hidden}
 .chead{display:grid;grid-template-columns:58px minmax(0,1fr) 74px;gap:10px;align-items:center;width:100%;border:0;background:none;padding:12px;text-align:left;min-height:46px}
 .chead .cd{font:15px var(--disp);color:var(--deep)}.chead b{text-align:right;font:16px var(--disp);font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -537,7 +537,7 @@ function drawDay(){var d=D.days[S.day],hd=$('dayhead'),ls=$('stops');hd.textCont
     n++;var s=el('div','stop'+(r.skip?' skip':'')),dg=el('div','stn');s.id='s'+i;
     s.style.setProperty('--cc',catOf(r.c).c);dg.innerHTML='<span class="ring">'+ico(r.c,18)+'</span>';
     s.appendChild(dg);var b=el('div','bd'),h=el('h3'),th=el('span','thumb'),wn=el('div','when');b.appendChild(th);wn.appendChild(el('b',null,r.t&&r.t!=='Optional'?r.t:'Optional'));wn.appendChild(el('span',null,(r.t&&r.t!=='Optional'?'Stop '+n+' \u00b7 ':'')+catOf(r.c).n));b.appendChild(wn);h.appendChild(link(r.map,r.n));
-    if(GM&&r.ll&&window.IntersectionObserver)(function(th,r){var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;io.disconnect();placeData(r.n,r.ll).then(function(v){if(v.photo){th.style.backgroundImage='url("'+v.photo+'")';th.classList.add('has')}}).catch(function(){})},{rootMargin:'200px'});io.observe(th)})(th,r);
+    if(GM&&r.ll&&window.IntersectionObserver)(function(th,r){var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;io.disconnect();placeData(r.n,r.ll).then(function(v){if(v.photo){th.style.backgroundImage='url("'+v.photo+'")';th.classList.add('has')}}).catch(function(){})},{rootMargin:'200px'});io.observe(s)})(th,r);
     if(r.tt)h.appendChild(el('span','new','TIKTOK PICK'));if(r.skip)h.appendChild(el('span','new','SKIPPED'));b.appendChild(h);
     if(r.plan)b.appendChild(el('p','plan',r.plan));if(r.w)b.appendChild(el('p','one',r.w));if(r.d)b.appendChild(el('p','see xtra',r.d));
     var m=el('div','meta');
