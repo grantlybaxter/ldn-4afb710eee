@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>London trip</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800..900&family=Figtree:wght@400..800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 /* Plan: a committed 2007 look with two skins. Aqua: sky gradient, white sheet, glossy blue, lime buttons, orange accent. Loud: black, hot pink, neon green. Phone first: one column, day buttons pinned. */
@@ -786,6 +786,40 @@ html{background:#7d6a4a!important}
 .slap{height:34px;max-width:38px;left:-15px;top:-16px}
 @media(max-width:560px){.days button b{font-size:22px!important}.charm{height:27px;bottom:-4px}}
 @media(max-width:560px){.stop .meta .pill.hrs{white-space:normal!important;flex:0 1 auto!important;min-width:0;text-align:center;line-height:1.2!important;margin-right:auto}.stop .meta{gap:10px!important}.stop .meta>.tkt{flex:0 0 auto}}
+
+@font-face{font-family:"Shrikhand";src:url(f-shrikhand.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:"Cabin";src:url(f-cabin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Special Elite";src:url(f-elite.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Covered By Your Grace";src:url(f-grace.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* ---- Pass 12: type matched to material. Titles, times and tickets share the logo's lettering; anything typed or inked is typewriter; anything written by hand is pen; everything read is Cabin. */
+:root,:root[data-skin]{--disp:"Shrikhand",Georgia,serif!important;--body:"Cabin","Gill Sans","Trebuchet MS",sans-serif!important;--type:"Special Elite","Courier New",monospace;--hand:"Covered By Your Grace","Segoe Print",cursive!important}
+*{font-synthesis:none}
+body{font-size:16px}
+h1,h2,h3,.bk-day,.when b,.rest b{letter-spacing:.004em!important;line-height:1.12!important}
+.stop h3,.card h3{font-size:23px!important}.when b{font-size:25px!important}
+.dayhead h2{font-size:23px!important;text-wrap:balance}
+.why{font:600 17px/1.36 var(--body)}.stop .plan,.stop .one,.card .one,.see{font-size:16px!important;line-height:1.46!important}
+/* page titles are cut from the logo's glitter */
+#v-book>h2,#v-cost>h2,#v-more>h2,#v-guide>h2,#v-trip>h2,.pp h2,.sph b{font-size:40px!important;background:url(a-glitter.webp) 0 0/180px;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;padding:4px 8px 6px 2px;width:max-content;max-width:100%;filter:drop-shadow(0 1px 0 #43102f) drop-shadow(1px 0 0 #43102f) drop-shadow(0 2px 2px rgba(67,16,47,.28))}
+/* typed on the tag, inked on the stamp */
+#stops .strip .k,#stops .strip .k b{font:400 18px/1.3 var(--type)!important;letter-spacing:-.01em;color:#43102f}#stops .strip .k b{color:#a3123f}
+#stops .strip .nt,#stops .strip .a{font:400 15.5px/1.4 var(--type)!important;color:#5c2f3f}
+.stop .pill.hrs{font:400 14.5px/1 var(--type)!important;padding:7px 8px 4px!important}
+.leg .lt{font-size:15.5px}
+.dayhead .date,.hero .lbl,.spk,.tl,.hl{font:400 27px/1 var(--hand)!important;letter-spacing:.01em}
+.days button b{font-size:21px!important}.days button small{font:700 14px/1 var(--body)!important}
+.tkt>*,.btn,.big,.morebtn,.lateb,.acts>.stamp,.ma>*{font-size:16px!important;padding-bottom:0!important}
+.stop .tkt>*{font-size:15.5px!important}
+@media(max-width:560px){.days button b{font-size:20px!important}.days{padding-bottom:13px!important}.days button,.days button:nth-child(n),.days button[aria-pressed=true]:nth-child(n){height:77px}}
+@media(min-width:561px){.days button b{font-size:31px!important}.days button small{font-size:16px!important}.days button,.days button:nth-child(n),.days button[aria-pressed=true]:nth-child(n){height:114px}}
+.pp h2.pp-t,:root .pp h2{background:url(a-glitter.webp) 0 0/180px!important;-webkit-background-clip:text!important;background-clip:text!important;padding:4px 8px 6px 2px!important}
+@font-face{font-family:"Shrikhand";src:url(f-shrikhand-x.woff2) format("woff2");font-weight:100 900;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Cabin";src:url(f-cabin-x.woff2) format("woff2");font-weight:400 700;unicode-range:U+0100-02FF,U+1E00-1EFF}
+.stop .pill.hrs{-webkit-text-stroke:.35px currentColor;color:#245a0c!important}.stop .pill.hrs.shut{color:#a01c16!important}
+#stops .strip .k,#stops .strip .k b{-webkit-text-stroke:.3px currentColor}
+#syncbox button:nth-of-type(2){text-shadow:0 1px 0 rgba(255,255,255,.7)!important}
+@media(max-width:560px){.dayhead .date,.hero .lbl,.spk,.tl,.hl{font-size:24px!important}.hero .lbl{letter-spacing:-.01em}.dayhead h2{font-size:21px!important}.card.open .tkt>*{font-size:14.5px!important}.hero .tkt>*{font-size:15.5px!important}}
+@media(max-width:350px){.card .tkt>*{font-size:14px!important;padding:0 8px!important}.card .tkt.wide>.stub{min-width:66px}}
 /*THEME:END*/
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="worn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3.35"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
@@ -907,7 +941,7 @@ function setView0(v){S.view=v;['today','plan','trip','guide','book','passport','
   var on=document.querySelector('.bnav [data-view='+v+']'),bn=on&&on.parentNode;if(on&&bn.scrollWidth>bn.clientWidth)bn.scrollTo({left:on.offsetLeft-(bn.clientWidth-on.offsetWidth)/2,behavior:'smooth'});if(v==='trip')drawTrip();if(v==='guide')drawGuide();if(v==='book')drawBook();if(v==='passport')drawPass();if(v==='cost')drawCost()}
 
 function drawDays(){var box=$('days');box.textContent='';var td=Math.floor((Date.now()-T0)/864e5);
-  D.days.forEach(function(d,i){var b=el('button',i===td?'today':''),pp=d.t.split(' ');b.appendChild(el('small',null,pp[0]));b.appendChild(el('b',null,pp[1]));b.style.setProperty('--dc',INK[i]);b.setAttribute('aria-label',d.date);b.setAttribute('aria-pressed',i===S.day);charm(b,d);
+  D.days.forEach(function(d,i){var b=el('button',i===td?'today':''),pp=d.t.split(' ');b.appendChild(el('small',null,pp[0]));b.appendChild(el('b',null,pp[1]));b.style.setProperty('--dc',INK[i]);b.setAttribute('aria-label',d.date);b.setAttribute('aria-pressed',i===S.day);
   b.onclick=function(){S.day=i;drawDays();drawDay();tick();try{history.pushState(null,'','#'+d.k)}catch(e){}};box.appendChild(b)});centerDay()}
 
 function charm(b,d){if(!d.ch)return;var m=el('img','charm');m.alt='';m.src='a-'+d.ch+'.webp';b.appendChild(m)}
@@ -925,7 +959,7 @@ function drawDay(){var d=D.days[S.day],hd=$('dayhead'),ls=$('stops');hd.textCont
       while(i<R.length&&(plain(R[i])||(R[i].leg&&(plain(R[i+1])||plain(R[i-1]))&&!(R[i+1]&&R[i+1].map&&!plain(R[i-1]))))){var x=R[i];
         if(row.children.length)row.appendChild(el('span','a','›'));
         if(x.leg)row.appendChild(el('span','a',x.leg));
-        else{var k=el('span','k');k.appendChild(el('b',null,x.t+' '));k.appendChild(document.createTextNode(x.n));row.appendChild(k);if(x.plan)notes.push(x.plan);ids.push('s'+i)}
+        else{var k=el('span','k');k.appendChild(el('b',null,x.t+' '));k.appendChild(document.createTextNode(x.n.replace(/(December|January) (\d)/,'$1\u00a0$2')));row.appendChild(k);if(x.plan)notes.push(x.plan);ids.push('s'+i)}
         i++}
       sp.setAttribute('data-has',ids.join(' '));sp.appendChild(row);if(notes.length)sp.appendChild(el('div','nt',notes.join(' ')));ls.appendChild(sp);continue}
     if(r.leg){var lk=/same (venue|place)/.test(r.leg)?'same':/^\d+ min walk|on foot/.test(r.leg)?'walk':/\bbus\b/.test(r.leg)&&!/line|Tube|Metro/.test(r.leg)?'bus':'train',l=el('div','leg '+lk),md=el('span','md');md.innerHTML=art(lk);l.appendChild(md);var lt=el('span','lt',r.leg);l.appendChild(lt);if(r.fare){lt.appendChild(document.createTextNode('  '));lt.appendChild(el('b',null,r.fare))}var pa=R[i-1],nb=R[i+1];if(pa&&nb&&pa.ll&&nb.ll)lt.appendChild(link(gdir(pa.ll,nb.ll,lk==='walk'),'Directions','dir'));ls.appendChild(l);i++;continue}
@@ -1129,7 +1163,7 @@ function groupPins(){var M=TRIPMAP;if(!M)return;GRP.live.forEach(function(m){M.u
 function drawTrip(){if(!TRIPMAP)TRIPMAP=mkMap('tripmap');var M=TRIPMAP;if(!M)return;M.clear();GRP.pins=[];GRP.live=[];var all=[],names={};
   var bar=$('tbar');bar.textContent='';bar.className='days nostick';
   var mkd=function(di,sm,big,col){var b=el('button');b.appendChild(el('small',null,sm));b.appendChild(el('b',null,big));b.style.setProperty('--dc',col);b.setAttribute('aria-pressed',TDAY===di);b.onclick=function(){TDAY=di;NEAR=null;$('nearbox').textContent='';drawTrip()};bar.appendChild(b)};
-  mkd(-1,'All',String(D.days.length),'#3d5a80');D.days.forEach(function(d,di){var pp=d.t.split(' ');mkd(di,pp[0],pp[1],INK[di]);charm(bar.lastChild,d)});
+  mkd(-1,'All',String(D.days.length),'#3d5a80');D.days.forEach(function(d,di){var pp=d.t.split(' ');mkd(di,pp[0],pp[1],INK[di])});
   var cb=$('cbar');cb.textContent='';cb.className='tbar tools';
   cb.appendChild(el('span','lab',TDAY<0?'Every stop. Pick a day to see its route.':'Numbered in visiting order'));
   var nb=el('button','btn gloss','Near me');nb.onclick=function(){nearMe(false)};cb.appendChild(nb);
@@ -1211,8 +1245,8 @@ function stampSvg(r,d,di,k){var h=hsh(r.n),pick=function(n,s){return (h>>>s)%n},
   var pc=PICS[r.n],ic=L.length>1?47:54,top=S===8?32:S===9?30:S===1||S===5?27:S===2?22:24;if(S===9||S===1)ic-=5;if(S===8)ic-=4;
   var icon=pc?'<svg x="'+(110-ic*pc[0]/pc[1]/2)+'" y="'+top+'" width="'+ic*pc[0]/pc[1]+'" height="'+ic+'" viewBox="0 0 '+pc[0]+' '+pc[1]+'" color="'+ink+'">'+pc[2]+'</svg>':'<g transform="translate('+(110-ic/2)+' '+top+')" color="'+ink+'">'+ico(r.c,ic)+'</g>';
   if(adn)icon=icon.replace(/color="[^"]*"/,'color="#8a1a7a" fill="url(#pride)"').replace(/fill="currentColor"/g,'fill="url(#pride)"');
-  var T='<g fill="'+ink+'" text-anchor="middle">',y0=top+ic+fs*.86+2;L.forEach(function(x,i){T+='<text x="110" y="'+(y0+i*fs*1.02).toFixed(1)+'" font-family="Playfair Display,serif" font-style="italic" font-weight="900" font-size="'+fs.toFixed(1)+'">'+xe(x)+'</text>'});
-  var y1=y0+(L.length-1)*fs*1.02+14;T+='<text x="110" y="'+y1.toFixed(1)+'" font-family="Figtree,sans-serif" font-weight="800" font-size="11" letter-spacing="1.500">'+ds+'</text><text x="110" y="'+(y1+12.5).toFixed(1)+'" font-family="Figtree,sans-serif" font-weight="700" font-size="'+Math.min(10.5,wd*(S===2||S===0||S===3?1.35:1.6)/sl.length).toFixed(1)+'">'+xe(sl)+'</text></g>';
+  var T='<g fill="'+ink+'" text-anchor="middle">',y0=top+ic+fs*.86+2;L.forEach(function(x,i){T+='<text x="110" y="'+(y0+i*fs*1.02).toFixed(1)+'" font-family="Shrikhand,serif" font-size="'+fs.toFixed(1)+'">'+xe(x)+'</text>'});
+  var y1=y0+(L.length-1)*fs*1.02+14;T+='<text x="110" y="'+y1.toFixed(1)+'" font-family="Cabin,sans-serif" font-weight="800" font-size="11" letter-spacing="1.500">'+ds+'</text><text x="110" y="'+(y1+12.5).toFixed(1)+'" font-family="Cabin,sans-serif" font-weight="700" font-size="'+Math.min(10.5,wd*(S===2||S===0||S===3?1.35:1.6)/sl.length).toFixed(1)+'">'+xe(sl)+'</text></g>';
   return '<svg viewBox="0 0 220 170" aria-hidden="true">'+(adn?'<defs><linearGradient id="pride" x1="10" x2="210" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d4122f"/><stop offset=".25" stop-color="#d9660a"/><stop offset=".45" stop-color="#a88400"/><stop offset=".62" stop-color="#0b7a45"/><stop offset=".8" stop-color="#1a3a8f"/><stop offset="1" stop-color="#7a1b9a"/></linearGradient></defs>'+(o+icon+T).split(ink).join('url(#pride)'):o+icon+T)+'</svg>'}
 function drawPass(){var ls=$('pplist');ls.textContent='';var all=0,done=0,k=0;var upd=function(){$('ppline').textContent=done+' of '+all+' stops stamped.';$('ppbar').style.width=(all?100*done/all:0)+'%'};
   D.days.forEach(function(d,di){var sn={},rows=d.rows.filter(function(r){if(!r.map||sn[r.n])return false;sn[r.n]=1;return true});if(!rows.length)return;ls.appendChild(el('div','bk-day',d.date));var g=el('div','inks');
