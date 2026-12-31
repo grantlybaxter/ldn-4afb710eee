@@ -66,6 +66,7 @@ nav button[aria-selected=true]{background:var(--paper);color:var(--deep);text-sh
   <button role="tab" class="gloss" data-view="plan" aria-selected="false">Day by day</button>
   <button role="tab" class="gloss" data-view="trip" aria-selected="false">Trip map</button>
   <button role="tab" class="gloss" data-view="guide" aria-selected="false">Place guide</button>
+  <button role="tab" class="gloss" data-view="missed" aria-selected="false">Missed</button>
   <button role="tab" class="gloss" data-view="book" aria-selected="false">To book</button>
   <button role="tab" class="gloss" data-view="passport" aria-selected="false">Passport</button>
   <button role="tab" class="gloss" data-view="cost" aria-selected="false">Costs</button>
@@ -267,6 +268,11 @@ nav button[aria-selected=true]{background:var(--paper);color:var(--deep);text-sh
   <h3 class="plh">Planned</h3>
   <p id="costline" style="margin:4px 0 12px"></p>
   <div id="costlist"></div>
+</section>
+<section id="v-missed" hidden>
+  <h2 style="font-size:24px;color:var(--deep)">Missed</h2>
+  <p id="msline" style="margin:4px 0 6px"></p>
+  <div id="mslist"></div>
 </section>
 <section id="v-book" hidden>
   <h2 style="font-size:24px;color:var(--deep)">To book</h2>
@@ -634,9 +640,9 @@ html{background:#f7a9ca}body::before,:root[data-skin=loud] body::before{backgrou
 @media(max-width:560px){body::before,:root[data-skin=loud] body::before{background:#f7a9ca url(a-wall2s.webp) 50% -14px/560px auto}}
 .top{background:none!important;filter:drop-shadow(0 3px 5px rgba(60,6,40,.45))}
 /* sheets */
-.days,.days.nostick,#stops,.gbarwrap,.grid,#v-book,#v-cost,#v-more,#v-trip,.pp,:root[data-skin] .hero,.rest,.now,.dayhead{background:var(--paper2)}
-#v-book,#v-cost,#v-more,#v-trip,.pp,#stops,#v-guide,.dayhead,:root[data-skin] .hero{border:0!important;border-radius:0!important;-webkit-mask:var(--torn)!important;mask:var(--torn)!important}
-#v-book,#v-cost,#v-more,#v-trip,#v-guide{background:var(--paper2);padding:26px 14px 28px;margin-top:6px}#v-trip .days.nostick{border:0;padding-left:0;padding-right:0}
+.days,.days.nostick,#stops,.gbarwrap,.grid,#v-missed,#v-book,#v-cost,#v-more,#v-trip,.pp,:root[data-skin] .hero,.rest,.now,.dayhead{background:var(--paper2)}
+#v-missed,#v-book,#v-cost,#v-more,#v-trip,.pp,#stops,#v-guide,.dayhead,:root[data-skin] .hero{border:0!important;border-radius:0!important;-webkit-mask:var(--torn)!important;mask:var(--torn)!important}
+#v-missed,#v-book,#v-cost,#v-more,#v-trip,#v-guide{background:var(--paper2);padding:26px 14px 28px;margin-top:6px}#v-trip .days.nostick{border:0;padding-left:0;padding-right:0}
 .dayhead{padding-top:26px!important;padding-bottom:26px!important;margin:12px 0!important}.dayhead::after{bottom:10px!important}
 /* the day is one long sheet; stops are ruled off instead of boxed */
 #stops{padding:24px 12px 26px 0;position:relative}#stops .bd{background:none;border:0;padding:6px 4px 18px!important}#stops .stop{padding:4px 0 0}#stops .stop:not(.open) .ph,#stops .ph{margin-left:0;margin-right:0;border-radius:10px;overflow:hidden}
@@ -646,9 +652,9 @@ html{background:#f7a9ca}body::before,:root[data-skin=loud] body::before{backgrou
 /* anything that used to float on the pattern now has paper under it */
 .extras .box,#routebox,#tripbox{border:0;box-shadow:0 3px 10px rgba(60,6,40,.28)}.box{border-radius:10px;overflow:hidden}.top5{background:var(--paper2)}footer{background:var(--paper2);padding:12px 14px!important;width:auto;border-radius:10px;margin-top:14px}
 .days,.days.nostick{box-shadow:0 3px 10px rgba(60,6,40,.28)!important}#v-trip .days.nostick{box-shadow:none!important}.rest{border:0;border-radius:10px}
-@media(max-width:560px){.top{padding:max(16px,env(safe-area-inset-top)) 12px 14px;margin-bottom:0}#stops{padding-right:12px}.logo{width:60vw}#v-book,#v-cost,#v-more,#v-trip,#v-guide{margin-left:0;margin-right:0}
+@media(max-width:560px){.top{padding:max(16px,env(safe-area-inset-top)) 12px 14px;margin-bottom:0}#stops{padding-right:12px}.logo{width:60vw}#v-missed,#v-book,#v-cost,#v-more,#v-trip,#v-guide{margin-left:0;margin-right:0}
  #v-today .hero{margin-top:26vw!important}}
-@media(min-width:561px){#v-book,#v-cost,#v-more,#v-trip,#v-guide{padding:34px 26px 36px}#stops{padding:30px 22px 30px 8px}nav[role=tablist]{box-shadow:0 3px 10px rgba(60,6,40,.35)}}
+@media(min-width:561px){#v-missed,#v-book,#v-cost,#v-more,#v-trip,#v-guide{padding:34px 26px 36px}#stops{padding:30px 22px 30px 8px}nav[role=tablist]{box-shadow:0 3px 10px rgba(60,6,40,.35)}}
 #today,#guide,#passport,#costs{scroll-margin-top:600px}
 @media(min-width:561px){nav[role=tablist]{border:5px solid #fffdfb!important}}
 @media(max-width:560px){.bnav,:root[data-skin=loud] .bnav{border-top:4px solid #fffdfb!important}.dayhead{margin:20px 0!important}#routebox{margin-bottom:20px}.extras{margin-top:18px}}
@@ -805,7 +811,7 @@ h1,h2,h3,.bk-day,.when b,.rest b{letter-spacing:.004em!important;line-height:1.1
 .dayhead h2{font-size:23px!important;text-wrap:balance}
 .why{font:600 17px/1.36 var(--body)}.stop .plan,.stop .one,.card .one,.see{font-size:16px!important;line-height:1.46!important}
 /* page titles are cut from the logo's glitter */
-#v-book>h2,#v-cost>h2,#v-more>h2,#v-guide>h2,#v-trip>h2,.pp h2,.sph b{font-size:40px!important;background:url(a-glitter.webp) 0 0/180px;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;padding:4px 8px 6px 2px;width:max-content;max-width:100%;filter:drop-shadow(0 1px 0 #43102f) drop-shadow(1px 0 0 #43102f) drop-shadow(0 2px 2px rgba(67,16,47,.28))}
+#v-missed>h2,#v-book>h2,#v-cost>h2,#v-more>h2,#v-guide>h2,#v-trip>h2,.pp h2,.sph b{font-size:40px!important;background:url(a-glitter.webp) 0 0/180px;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;padding:4px 8px 6px 2px;width:max-content;max-width:100%;filter:drop-shadow(0 1px 0 #43102f) drop-shadow(1px 0 0 #43102f) drop-shadow(0 2px 2px rgba(67,16,47,.28))}
 /* typed on the tag, inked on the stamp */
 #stops .strip .k,#stops .strip .k b{font:400 18px/1.3 var(--type)!important;letter-spacing:-.01em;color:#43102f}#stops .strip .k b{color:#a3123f}
 #stops .strip .nt,#stops .strip .a{font:400 15.5px/1.4 var(--type)!important;color:#5c2f3f}
@@ -861,6 +867,8 @@ h1,h2,h3,.bk-day,.when b,.rest b{letter-spacing:.004em!important;line-height:1.1
 
 .leg .lt .lva{display:inline-block;margin:0 7px 2px 0;padding:1px 8px;border-radius:5px;background:#8f1741;color:#fff!important;font-weight:700;font-size:13px;white-space:nowrap}
 .rest .lvs{display:block;margin-top:2px;font-size:13px;font-weight:700;color:#8f1741}
+
+.msr{padding:14px 0 16px;border-bottom:2px dotted #f3b6cf}.msr h3{font-size:24px;margin:0;line-height:1.12}.msr h3 a{color:inherit;text-decoration:none}.msr .st{margin:4px 0 0}.msr .one{margin:6px 0 0}.msd{margin:6px 0 0;font-weight:700;color:#1f6b2c}.msa{display:flex;gap:8px;margin-top:10px}.msa>*{min-height:44px}
 /*THEME:END*/
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="worn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3.35"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
@@ -869,6 +877,7 @@ h1,h2,h3,.bk-day,.when b,.rest b{letter-spacing:.004em!important;line-height:1.1
   <button type="button" role="tab" data-view="plan" aria-selected="false"><i data-ic="days"></i>Days</button>
   <button type="button" role="tab" data-view="trip" aria-selected="false"><i data-ic="trip"></i>Map</button>
   <button type="button" role="tab" data-view="guide" aria-selected="false"><i data-ic="guide"></i>Guide</button>
+  <button type="button" role="tab" data-view="missed" aria-selected="false"><i data-ic="more"></i>Missed</button>
   <button type="button" role="tab" data-view="book" aria-selected="false"><i data-ic="book"></i>To book</button>
   <button type="button" role="tab" data-view="passport" aria-selected="false"><i data-ic="passport"></i>Passport</button>
   <button type="button" role="tab" data-view="cost" aria-selected="false"><i data-ic="cost"></i>Costs</button>
@@ -918,7 +927,7 @@ function skin(s){document.documentElement.setAttribute('data-skin',s);document.q
 skin('aqua');
 document.querySelectorAll('.skin button').forEach(function(b){b.onclick=function(){skin(b.dataset.skin);save('ldn-skin',{s:b.dataset.skin});[DAYMAP,TRIPMAP].forEach(function(m){if(m)m.dark(b.dataset.skin==='loud')})}});
 
-var ART={caf:'tea',eat:'heart',mus:'crown',nit:'lips',shp:'shoe',pho:'shades',stay:'pillar',plan:'mini',walk:'boots',bus:'bus',train:'tube',same:'heart'},NART={"today": "ben", "plan": "bus", "trip": "tube", "guide": "opera", "book": "box", "passport": "pport", "cost": "crown", "more": "pillar"};
+var ART={caf:'tea',eat:'heart',mus:'crown',nit:'lips',shp:'shoe',pho:'shades',stay:'pillar',plan:'mini',walk:'boots',bus:'bus',train:'tube',same:'heart'},NART={"today": "ben", "plan": "bus", "trip": "tube", "guide": "opera", "book": "box", "passport": "pport", "cost": "crown", "more": "pillar", "missed": "umbrella"};
 
 function nowState(){var now=Date.now(),cur=null,nxt=null;
   if(now<T0||now>T0+(ND+.2)*864e5)return null;
@@ -1088,9 +1097,9 @@ function drawToday(){var box=$('today');if(!D)return;var ae=document.activeEleme
     li.appendChild(el('b',null,r.t||'+'));var gs=el('span','gl');if(r.c&&CAT[r.c]&&r.map)gs.innerHTML=art(r.c,r);if(r.map)gs.style.background=catOf(r.c).c;li.appendChild(gs);var ln=el('span',null,r.n),la=leaveAt(d.rows,ri+1);if(la&&!r.skip)ln.appendChild(el('small','lvs','Leave '+la));li.appendChild(ln);li.onclick=function(){goStop({di:di,ri:ri})};li.tabIndex=0;li.setAttribute('role','button');li.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();li.click()}};ul.appendChild(li)});
   box.appendChild(ul)}
 function setView(v){if(document.startViewTransition&&S.view!==v&&D&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var vt=document.startViewTransition(function(){setView0(v)});[vt.ready,vt.finished].forEach(function(p){p.catch(function(){})})}else setView0(v)}
-function setView0(v){S.view=v;['today','plan','trip','guide','book','passport','more','cost'].forEach(function(x){$('v-'+x).hidden=x!==v});window.scrollTo(0,0);if(v==='today')drawToday();if(v==='plan')centerDay();if(v==='plan')setTimeout(lazyMap,0);if(v==='plan'&&DAYMAP){DAYMAP.resize();DAYMAP.fit(FITPTS)}
+function setView0(v){S.view=v;['today','plan','trip','guide','missed','book','passport','more','cost'].forEach(function(x){$('v-'+x).hidden=x!==v});window.scrollTo(0,0);if(v==='today')drawToday();if(v==='plan')centerDay();if(v==='plan')setTimeout(lazyMap,0);if(v==='plan'&&DAYMAP){DAYMAP.resize();DAYMAP.fit(FITPTS)}
   var hi=v;document.querySelectorAll('nav [data-view]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.view===v)});document.querySelectorAll('.bnav [data-view]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.view===hi)});
-  var on=document.querySelector('.bnav [data-view='+v+']'),bn=on&&on.parentNode;if(on&&bn.scrollWidth>bn.clientWidth)bn.scrollTo({left:on.offsetLeft-(bn.clientWidth-on.offsetWidth)/2,behavior:'smooth'});if(v==='trip')drawTrip();if(v==='guide')drawGuide();if(v==='book')drawBook();if(v==='passport')drawPass();if(v==='cost')drawCost()}
+  var on=document.querySelector('.bnav [data-view='+v+']'),bn=on&&on.parentNode;if(on&&bn.scrollWidth>bn.clientWidth)bn.scrollTo({left:on.offsetLeft-(bn.clientWidth-on.offsetWidth)/2,behavior:'smooth'});if(v==='trip')drawTrip();if(v==='guide')drawGuide();if(v==='book')drawBook();if(v==='missed')drawMissed();if(v==='passport')drawPass();if(v==='cost')drawCost()}
 
 function drawDays(){var box=$('days');box.textContent='';var td=Math.floor((Date.now()-T0)/864e5);
   D.days.forEach(function(d,i){var b=el('button',i===td?'today':''),pp=d.t.split(' ');b.appendChild(el('small',null,pp[0]));b.appendChild(el('b',null,pp[1]));b.style.setProperty('--dc',INK[i]);b.setAttribute('aria-label',d.date);b.setAttribute('aria-pressed',i===S.day);
@@ -1382,6 +1391,18 @@ function drawGuide(){drawTops();quick();
 
 function bookBar(){var all=0,done=0;D.days.forEach(function(d){d.book.forEach(function(b){all++;if(booked[d.t+'|'+b.n])done++})});
   $('bkline').textContent=done+' of '+all+' booked.';$('bkbar').style.width=(all?100*done/all:0)+'%'}
+function drawMissed(){var ti=Math.floor((Date.now()-T0)/864e5),G={},L={},N=[],ls=$('mslist');ls.textContent='';D.guide.forEach(function(g){G[g.n]=g});
+  var put=function(n,day,key,r){if(L[n]){L[n].keys.push(key);return}L[n]={n:n,day:day,keys:[key],r:r||G[n]};N.push(L[n])};
+  (D.missed||[]).forEach(function(m){put(m[0],m[1],'missed|'+m[0])});
+  D.days.forEach(function(d,di){if(di<ti)d.rows.forEach(function(r){if(r.n&&r.map&&r.c!=='stay'&&r.c!=='plan'&&!r.been&&!/^(Wake up|Bounce|Lodging)/.test(r.n))put(r.n,d.t,skey(d,r),r)})});
+  N.forEach(function(m){m.went=m.keys.some(function(k){return stamps[k]});D.days.forEach(function(d,di){d.rows.forEach(function(r){if(r.n!==m.n)return;if(stamps[skey(d,r)])m.went=true;if(di>=ti&&!m.back)m.back=d.t})})});
+  var row=function(m){var g=G[m.n]||{},r=m.r||{},c=el('div','msr'),h=el('h3');h.appendChild(link(r.map||g.map,m.n));c.appendChild(h);c.appendChild(el('div','st',(CATS[r.c]||'')+(g.s?', '+g.s:'')+'. Planned for '+m.day+'.'));if(r.v)c.appendChild(el('p','one',r.v));
+    if(!m.went){var op=(g.h||[]).map(function(x,i){return i>ti&&x!=='c'&&x!=='u'?DAYN[i]:0}).filter(Boolean);
+      c.appendChild(el('p','msd',m.back?'Back on the plan for '+m.back:op.length?'Open '+op.join(', '):g.h?'No open days left on this trip':'Check hours before going'))}
+    var a=el('div','msa');a.appendChild(link(r.map||g.map,'Map','btn gloss'));var b=el('button','btn b2 gloss',m.went?'Undo':'I went');b.type='button';b.setAttribute('aria-label',(m.went?'Undo: ':'I went to ')+m.n);b.onclick=function(){if(m.went){m.keys.forEach(function(k){delete stamps[k]});D.days.forEach(function(d){d.rows.forEach(function(r){if(r.n===m.n)delete stamps[skey(d,r)]})})}else stamps[m.keys[m.keys.length-1]]=1;save('ldn-stamps',stamps);var y=window.scrollY;drawMissed();window.scrollTo(0,y)};a.appendChild(b);c.appendChild(a);return c};
+  var A=N.filter(function(m){return !m.went&&!m.back}),B=N.filter(function(m){return !m.went&&m.back}),C=N.filter(function(m){return m.went});
+  $('msline').textContent=A.length+' missed, '+B.length+' back on a later day. Past stops land here until they are stamped.';
+  [['Not on the plan',A],['Back on the plan',B],['Went after all',C]].forEach(function(q){if(!q[1].length)return;ls.appendChild(el('div','bk-day',q[0]));q[1].forEach(function(m){ls.appendChild(row(m))})})}
 function drawBook(){var ls=$('bklist');ls.textContent='';D.days.forEach(function(d){if(!d.book.length)return;ls.appendChild(el('div','bk-day',d.date));d.book.forEach(function(b){ls.appendChild(bookRow(d.t,b))})});
   if(D.extra.length){ls.appendChild(el('div','bk-day','Optional extras'));D.extra.forEach(function(b){var p=el('p');p.style.margin='0 0 8px';p.appendChild(el('b',null,b[1]));p.appendChild(document.createTextNode(' '+b[2]+' '));if(b[3])p.appendChild(link(b[3],'Book','btn b2 gloss'));p.className='chk xt';ls.appendChild(p)})}
   bookBar()}
@@ -1409,7 +1430,7 @@ function drawPass(){var ls=$('pplist');ls.textContent='';var all=0,done=0,k=0;va
       var paint=function(){var on=!!stamps[key];b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',r.n+(on?', stamped':', not stamped yet'))};paint();
       b.onclick=function(){if(stamps[key]){delete stamps[key];done--;b.classList.remove('hit')}else{stamps[key]=1;done++;b.classList.add('hit');if(navigator.vibrate)navigator.vibrate(12)}save('ldn-stamps',stamps);paint();upd()};g.appendChild(b)});ls.appendChild(g)});upd()}
 
-var HASH={costs:'cost',today:'today',more:'more','trip-map':'trip',guide:'guide','to-book':'book',passport:'passport'};
+var HASH={missed:'missed',costs:'cost',today:'today',more:'more','trip-map':'trip',guide:'guide','to-book':'book',passport:'passport'};
 function fromHash(){var h=location.hash.slice(1);if(HASH[h]){setView(HASH[h]);return}
   var i=D.days.findIndex(function(d){return d.k===h});if(i>-1){S.day=i;drawDays();drawDay();setView('plan');tick()}}
 
